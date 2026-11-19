@@ -36,7 +36,7 @@
       <li class="social">
         <Navigable
           content={"cv"}
-          href={"/resume.pdf"}
+          href={"/cv.pdf"}
           external={false}
           row={1}
           idx={0}
