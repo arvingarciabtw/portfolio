@@ -1,5 +1,3 @@
-import { resolve } from "$app/paths";
-
 type Route = string | URL;
 
 type Link = {
@@ -10,16 +8,6 @@ type InternalLink = Link & {
 };
 type ExternalLink = Link & {
   href: string;
-};
-
-type Experience = {
-  position: string;
-  company: string;
-  url: string;
-  date: string;
-  description: string;
-  points: string[];
-  technologies: string[];
 };
 
 type Metrics = {
@@ -36,24 +24,10 @@ type Project = {
   technologies: string[];
 };
 
-const COLORS = {
-  react: "#0cc8f9",
-  ts: "#619ad8",
-  js: "#F0DB4F",
-  node: "#8eb88a",
-  mongodb: "#4DB33D",
-  laravel: "#F05340",
-  mariadb: "#008ab3",
-};
-
 export const sections: InternalLink[] = [
   {
     content: "home",
     href: "/",
-  },
-  {
-    content: "experience",
-    href: "/experience",
   },
   {
     content: "projects",
@@ -66,36 +40,6 @@ export const sections: InternalLink[] = [
   {
     content: "about",
     href: "/about",
-  },
-] as const;
-
-export const experiences: Experience[] = [
-  {
-    position: "fullstack dev intern",
-    company: "bridge360 inc",
-    url: "https://www.bridge360.ph/",
-    date: "2025",
-    description:
-      "developed a gig application. led the redesign of the frontend. implemented api + email.",
-    points: [
-      `<p>migrated the entire <span style="text-decoration:${COLORS.react} underline dotted;">react/redux</span> frontend of a blue-collar gig marketplace from <span style="text-decoration:${COLORS.js} underline dotted">javascript</span> to <span style="text-decoration:${COLORS.ts} underline dotted">typescript</span> to add type safety.</p>`,
-      `<p>led the product redesign from initial figma prototypes all the way up to the frontend implementation</p>`,
-      `<p>contributed crud endpoints with <span style="text-decoration:${COLORS.node} underline dotted">node.js</span> and <span style="text-decoration:${COLORS.mongodb} underline dotted">mongodb</span> plus authentication email workflows across the application.</p>`,
-    ],
-    technologies: ["typescript", "react", "redux", "node", "mongodb"],
-  },
-  {
-    position: "volunteer work",
-    company: "mbcfi",
-    url: "https://www.mbcfi.org.ph/",
-    date: "2025",
-    description:
-      "built a project management system for a non-profit. communicated with department heads.",
-    points: [
-      `<p>designed and built a <span style="text-decoration:${COLORS.laravel} underline dotted">laravel</span>/<span style="text-decoration:${COLORS.mariadb} underline dotted">mariadb</span> project-management prototype with separate admin and staff workflows.</p>`,
-      `<p>worked directly with the ngo's higher-ups across three core programs to translate project needs into clear functional requirements.</p>`,
-    ],
-    technologies: ["php", "laravel", "mariadb"],
   },
 ] as const;
 

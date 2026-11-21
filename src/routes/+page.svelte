@@ -5,7 +5,7 @@
   import Navigable from "#lib/components/navigable.svelte";
 
   const rowMap: Record<number, number> = {
-    0: 4,
+    0: 3,
     1: 2,
   };
 
@@ -31,7 +31,7 @@
 <div class="home-wrapper">
   <section class="author">
     <h1>arvin garcia</h1>
-    <p class="description">a software dev based in the philippines.</p>
+    <p class="description">backend intern @ cortico | cs @ mapúa</p>
     <ul class="social-list">
       <li class="social">
         <Navigable

@@ -178,7 +178,6 @@ html[data-theme='dark-hard'] .shiki span {
 
 html {
 	--home: var(--bright-blue);
-	--experience: var(--bright-cyan);
 	--project: var(--bright-magenta);
 	--oss: var(--bright-ocean);
 	--about: var(--bright-purple);
