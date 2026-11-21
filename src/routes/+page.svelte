@@ -7,18 +7,22 @@
   const rowMap: Record<number, number> = {
     0: 3,
     1: 2,
+    2: 0,
   };
 
-  const LENGTH_2026 = groups[0].posts.length;
-  const LENGTH_2025 = groups[1].posts.length;
+  function postRow(groupIndex: number, postIndex: number): number {
+    const offset = groups
+      .slice(0, groupIndex)
+      .reduce((total, group) => total + group.posts.length, 0);
 
-  for (let i = 2; i <= LENGTH_2026 + 1; i++) {
-    rowMap[i] = 0;
+    return 3 + offset + postIndex;
   }
 
-  for (let i = 2 + LENGTH_2026 + 1; i <= LENGTH_2026 + LENGTH_2025 + 3; i++) {
-    rowMap[i] = 0;
-  }
+  groups.forEach((group, gIdx) => {
+    group.posts.forEach((_, pIdx) => {
+      rowMap[postRow(gIdx, pIdx)] = 0;
+    });
+  });
 
   G.maxRow = Object.keys(rowMap).length - 1;
   G.indexMap = pageMaps.home;
@@ -93,7 +97,7 @@
                   content={post.title}
                   href={`/blog/${post.slug}`}
                   external={false}
-                  row={gIdx == 0 ? 3 + pIdx : 3 + LENGTH_2025 + pIdx + 1}
+                  row={postRow(gIdx, pIdx)}
                   idx={0}
                   underlined={false}
                   multi={false}
