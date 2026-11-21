@@ -1,0 +1,227 @@
+---
+title: "A NixOS Win"
+description: "How flakes and Home Manager made moving from my laptop to my desktop painless."
+pubDate: "Nov 21 2026"
+---
+
+<script lang="ts">
+import { global as G } from "#lib/stores/global.svelte.js";
+import Navigable from "#lib/components/navigable.svelte";
+
+const rowMap: Record<number, number> = {
+	0: 4,
+	1: 0,
+	2: 0,
+	3: 0,
+	4: 0,
+	5: 0,
+	6: 0,
+	7: 0,
+	8: 0,
+	9: 0,
+	10: 0,
+	11: 0,
+	12: 0,
+	13: 0,
+	14: 0,
+	15: 0,
+	16: 0,
+	17: 0,
+	18: 0,
+	19: 0,
+};
+
+G.activeRow = 1;
+G.maxRow = Object.keys(rowMap).length - 1;
+
+$effect(() => {
+	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
+});
+
+const refs = [
+  {
+    content: "nixos",
+    href: "https://nixos.org/",
+  },
+  {
+    content: "home manager",
+    href: "https://github.com/nix-community/home-manager",
+  },
+  {
+    content: "nixmap",
+    href: "https://vimjoyer.com/nixmap/",
+  },
+  {
+    content: "vimjoyer",
+    href: "https://www.youtube.com/@vimjoyer",
+  },
+  {
+    content: "nixos config",
+    href: "https://github.com/arvingarciabtw/nixos",
+  },
+  {
+    content: "niri",
+    href: "https://niri-wm.github.io/niri/",
+  },
+  {
+    content: "noctalia",
+    href: "https://noctalia.dev/",
+  },
+  {
+    content: "arch",
+    href: "https://archlinux.org/",
+  },
+  {
+    content: "hyprland",
+    href: "https://hypr.land/",
+  },
+]
+</script>
+
+<p>
+Previously, I was on 
+<Navigable 
+  content={"Arch"}
+  href={"https://archlinux.org/"}
+  external={true}
+  row={2}
+  idx={0}
+  underlined={true}
+  multi={false}
+/> with 
+<Navigable 
+  content={"Hyprland"}
+  href={"https://hypr.land/"}
+  external={true}
+  row={3}
+  idx={0}
+  underlined={true}
+  multi={false}
+/>. Whenever I had to copy over my config to another machine, there were often a sizable number of steps that I'd need to do, and it was usually pretty tedious and annoying.
+</p>
+
+<p>
+A couple of months ago, I made a switch to 
+<Navigable 
+  content={"NixOS"}
+  href={"https://nixos.org/"}
+  external={true}
+  row={4}
+  idx={0}
+  underlined={true}
+  multi={false}
+/>, using 
+<Navigable 
+  content={"Niri"}
+  href={"https://niri-wm.github.io/niri/"}
+  external={true}
+  row={5}
+  idx={0}
+  underlined={true}
+  multi={false}
+/> as my window manager and 
+<Navigable 
+  content={"Noctalia"}
+  href={"https://noctalia.dev/"}
+  external={true}
+  row={6}
+  idx={0}
+  underlined={true}
+  multi={false}
+/> as my desktop shell. I only had it on my laptop though, until last week where I decided to completely migrate my desktop to use this config as well.
+</p>
+
+Now, my entire setup, dotfiles included, lives in a single git repo. And because of that, porting over everything to my desktop was much easier!
+
+## What made it easy
+
+<p>
+To people who are still new to nixos and want to make sense of it simply, I recommend 
+<Navigable 
+  content={"nixmap"}
+  href={"https://vimjoyer.com/nixmap/"}
+  external={true}
+  row={7}
+  idx={0}
+  underlined={true}
+  multi={false}
+/>. It's made by 
+<Navigable 
+  content={"Vimjoyer"}
+  href={"https://www.youtube.com/@vimjoyer"}
+  external={true}
+  row={8}
+  idx={0}
+  underlined={true}
+  multi={false}
+/>, and he makes great educational videos on NixOS as well.
+</p>
+
+<p>
+Anyways, that being said, I use NixOS with flakes and 
+<Navigable 
+  content={"Home Manager"}
+  href={"https://github.com/nix-community/home-manager"}
+  external={true}
+  row={9}
+  idx={0}
+  underlined={true}
+  multi={false}
+/>.
+</p>
+
+Put simply, a flake is a way to pin all of your dependencies. In my case, that's `nixpkgs`, Home Manager, and a few other inputs like Noctalia. The exact versions are locked in a `flake.lock` file, so both of my machines are built from the same inputs.
+
+Home Manager handles the user side of things: my dotfiles, shell setup, and user packages. It runs as part of the same rebuild, so I don't have to manage system config and user config separately.
+
+Everything else is organized into shared modules. Networking, hardware support, the Niri desktop, development services, and packages are all defined once. A host only needs its hardware configuration, hostname, state version, and boot loader.
+
+## steps
+
+<p>
+Here's a link to my 
+<Navigable 
+  content={"nixos"}
+  href={"https://github.com/arvingarciabtw/nixos"}
+  external={true}
+  row={10}
+  idx={0}
+  underlined={true}
+  multi={false}
+/> config.
+</p>
+
+1. Install NixOS on the new machine and generate its `hardware-configuration.nix`.
+2. Copy that file into `hosts/<new_host>/`.
+3. Create a `hosts/<new_host>/default.nix` that imports the same shared modules as the laptop, plus the new host's hostname, state version, and boot loader.
+4. Add the new host to `flake.nix`.
+5. Run `git add hosts/<new_host>`, since flakes ignore untracked files.
+6. Once NixOS is installed, rebuild with `sudo nixos-rebuild switch --flake .#<new_host>`.
+
+And that's pretty much it. Home Manager linked the dotfiles, seeded the ones that need to stay writable, and applied the Niri and Noctalia setup on the first activation.
+
+The README suggests `nixos-install --flake .#desktop` if you're installing straight from the ISO. I ended up using `sudo nixos-rebuild switch --flake .#desktop` instead, since I was already in a booted system.
+
+## Closing thoughts
+
+I'm still a NixOS noob. I'm not going to pretend I understand every corner of my config, and I still lean on docs and llm guidance more than I'd like to admit. But this is exactly the payoff I was hoping for when I switched!
+
+That's about it. If you've been putting off making your dotfiles portable, consider this your sign to finally do it.
+
+## RESOURCES
+
+<ul>
+  {#each refs as r, i (r)}
+    <li>
+      <Navigable 
+        content={r.content}
+        href={r.href}
+        external={true}
+        row={11 + i}
+        idx={0}
+        underlined={true}
+        multi={false}
+      />
+    </li>
+  {/each}
+</ul>

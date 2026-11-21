@@ -112,6 +112,9 @@
       line-height: 2;
       color: var(--white);
     }
+    :global(li) {
+      line-height: 2;
+    }
     :global(h1) {
       scroll-margin-top: 6rem;
       scroll-margin-bottom: 0rem;
@@ -147,6 +150,9 @@
     :global(ol) {
       margin-bottom: 3rem;
       padding-left: 1.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
       list-style-type: decimal;
       color: var(--white);
     }
