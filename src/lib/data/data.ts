@@ -50,8 +50,8 @@ export const projects: Project[] = [
     description:
       "a system-wide and cross-platform ascii keyboard visualizer and keycaster.",
     metrics: {
-      downloads: 160,
-      stars: 120,
+      downloads: 170,
+      stars: 130,
       forks: 2,
     },
     technologies: ["go", "nix"],
@@ -139,7 +139,7 @@ export const socials: ExternalLink[] = [
     href: "https://github.com/arvingarciabtw",
   },
   {
-    content: "contact@arvingarcia.com",
+    content: "email",
     href: "mailto:contact@arvingarcia.com",
   },
 ];

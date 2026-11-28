@@ -7,15 +7,15 @@
   const rowMap: Record<number, number> = {
     0: 3,
     1: 2,
-    2: 0,
   };
+  const rowMapLength = Object.keys(rowMap).length; // only works for some reason when stored in a variable
 
   function postRow(groupIndex: number, postIndex: number): number {
     const offset = groups
       .slice(0, groupIndex)
       .reduce((total, group) => total + group.posts.length, 0);
 
-    return 3 + offset + postIndex;
+    return rowMapLength + offset + postIndex;
   }
 
   groups.forEach((group, gIdx) => {
@@ -35,20 +35,11 @@
 <div class="home-wrapper">
   <section class="author">
     <h1>arvin garcia</h1>
-    <p class="description">backend intern @ cortico | cs @ mapúa</p>
+    <p class="description">
+      swe based in the philippines, currently @ cortico.
+    </p>
+    <p class="description">enjoyer of terminals, tuis, and design.</p>
     <ul class="social-list">
-      <li class="social">
-        <Navigable
-          content={"cv"}
-          href={"/cv.pdf"}
-          external={false}
-          row={1}
-          idx={0}
-          underlined={true}
-          multi={true}
-        />
-      </li>
-      <li class="separator">·</li>
       {#each socials as social, i (social)}
         <li class="social">
           <Navigable
@@ -56,7 +47,7 @@
             href={social.href}
             external={true}
             row={1}
-            idx={i + 1}
+            idx={i}
             underlined={true}
             multi={true}
           />
@@ -65,26 +56,22 @@
           <li class="separator">·</li>
         {/if}
       {/each}
-    </ul>
-  </section>
-
-  <section class="blog">
-    <h1>
-      blog
-      <span class="separator">·</span>
-      <span class="rss">
+      <li class="separator">·</li>
+      <li class="social">
         <Navigable
           content={"rss"}
           href={"https://arvingarcia.com/rss.xml"}
           external={true}
-          row={2}
-          idx={0}
+          row={1}
+          idx={2}
           underlined={true}
-          multi={false}
+          multi={true}
         />
-      </span>
-    </h1>
-    <p class="description">write, write, write!</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="blog">
     {#each groups as group, gIdx (group)}
       <div class="year">
         <h2>{group.year}</h2>
@@ -136,6 +123,7 @@
     }
   }
   .social-list {
+    margin-top: 2rem;
     margin-left: -0.25rem;
     display: flex;
     align-items: center;
