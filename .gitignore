@@ -25,5 +25,5 @@ vite.config.*.timestamp-*
 # Cloudflare 
 worker-configuration.d.ts
 
-# SSH
-.ssh
+# TUI
+bin/
