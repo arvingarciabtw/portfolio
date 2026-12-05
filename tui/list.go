@@ -91,7 +91,7 @@ func (m *model) updateListProperties() {
 
 func (m *model) updateListSize() {
 	h, v := m.styles.app.GetFrameSize()
-	m.list.SetSize(m.width-h, m.height-v)
+	m.list.SetSize(m.width-h, m.height-v-m.headerHeight())
 }
 
 func (m *model) updateListStyles() {

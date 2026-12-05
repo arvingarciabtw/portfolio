@@ -4,6 +4,7 @@ import (
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"charm.land/ssh"
 )
 
@@ -18,8 +19,28 @@ func (m model) Init() tea.Cmd {
 	)
 }
 
+func (m model) headerView() string {
+	return lipgloss.NewStyle().PaddingLeft(2).Render(lipgloss.JoinVertical(
+		lipgloss.Left,
+		"arvin garcia",
+		"",
+		m.styles.description.Render("swe based in the philippines, currently @ cortico."),
+		m.styles.description.Render("enjoyer of terminals, tuis, and design."),
+		"",
+		"",
+	))
+}
+
+func (m model) headerHeight() int {
+	return lipgloss.Height(m.headerView())
+}
+
 func (m model) View() tea.View {
-	v := tea.NewView(m.styles.app.Render(m.list.View()))
+	v := tea.NewView(m.styles.app.Render(lipgloss.JoinVertical(
+		lipgloss.Left,
+		m.headerView(),
+		m.list.View(),
+	)))
 	v.AltScreen = true
 	return v
 }
