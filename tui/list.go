@@ -4,6 +4,7 @@ import (
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 type listKeyMap struct {
@@ -48,12 +49,12 @@ func newItemDelegate(keys *delegateKeyMap, styles *styles) list.DefaultDelegate 
 	d.SetHeight(4)
 
 	d.Styles.SelectedTitle = d.Styles.SelectedTitle.
-		Foreground(lgPink).
-		BorderLeftForeground(lgPink)
+		Foreground(lipgloss.Magenta).
+		BorderLeftForeground(lipgloss.Magenta)
 
 	d.Styles.SelectedDesc = d.Styles.SelectedDesc.
-		Foreground(lgPink).
-		BorderLeftForeground(lgPink)
+		Foreground(lipgloss.BrightBlack).
+		BorderLeftForeground(lipgloss.Magenta)
 
 	d.UpdateFunc = func(msg tea.Msg, m *list.Model) tea.Cmd {
 		var title string
