@@ -5,6 +5,7 @@ import (
 
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
+	"charm.land/bubbles/v2/spinner"
 )
 
 type model struct {
@@ -13,6 +14,7 @@ type model struct {
 	width, height int
 	once          *sync.Once
 	list          list.Model
+	opening       *openingState
 	keys          *listKeyMap
 	delegateKeys  *delegateKeyMap
 }
@@ -24,6 +26,7 @@ func initialModel() model {
 
 	delegateKeys := newDelegateKeyMap()
 	listKeys := newListKeyMap()
+	opening := &openingState{spinner: spinner.New(spinner.WithSpinner(spinner.MiniDot)), index: -1}
 
 	projects := []list.Item{
 		item{"ditto", "a system-wide keyboard visualizer and keycaster", "github.com/arvingarciabtw/ditto"},
@@ -32,7 +35,7 @@ func initialModel() model {
 	}
 
 	// Setup list.
-	delegate := newItemDelegate(delegateKeys, &m.styles)
+	delegate := newItemDelegate(delegateKeys, &m.styles, opening)
 	projectList := list.New(projects, delegate, 0, 0)
 	projectList.Title = "projects"
 	projectList.Styles.Title = m.styles.title
@@ -43,6 +46,7 @@ func initialModel() model {
 	}
 
 	m.list = projectList
+	m.opening = opening
 	m.keys = listKeys
 	m.delegateKeys = delegateKeys
 

@@ -3,6 +3,7 @@ package main
 import (
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
+	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"charm.land/ssh"
@@ -57,6 +58,21 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
 		m.updateListProperties()
+		return m, nil
+
+	case spinner.TickMsg:
+		var cmd tea.Cmd
+		m.opening.spinner, cmd = m.opening.spinner.Update(msg)
+		if m.opening.index < 0 {
+			return m, nil
+		}
+		return m, cmd
+
+	case openedMsg:
+		m.opening.index = -1
+		if msg.err != nil {
+			return m, m.list.NewStatusMessage(m.styles.statusMessage.Render("could not open: " + msg.err.Error()))
+		}
 		return m, nil
 	}
 

@@ -1,8 +1,11 @@
 package main
 
 import (
+	"io"
+
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
+	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 )
@@ -25,6 +28,42 @@ func (i item) Title() string       { return i.title }
 func (i item) Description() string { return i.description + "\n" + i.url }
 func (i item) FilterValue() string { return i.title }
 
+type openingState struct {
+	spinner spinner.Model
+	index   int
+}
+
+type itemDelegate struct {
+	list.DefaultDelegate
+	state *openingState
+}
+
+type decoratedItem struct {
+	list.DefaultItem
+	suffix string
+}
+
+func (i decoratedItem) Title() string {
+	return i.DefaultItem.Title() + " " + i.suffix
+}
+
+func (d itemDelegate) Render(w io.Writer, m list.Model, index int, it list.Item) {
+	i, ok := it.(list.DefaultItem)
+	if !ok {
+		return
+	}
+
+	if d.state.index >= 0 && index == d.state.index {
+		d.DefaultDelegate.Render(w, m, index, decoratedItem{
+			DefaultItem: i,
+			suffix:      d.state.spinner.View(),
+		})
+		return
+	}
+
+	d.DefaultDelegate.Render(w, m, index, it)
+}
+
 func newListKeyMap() *listKeyMap {
 	return &listKeyMap{
 		toggleHelpMenu: key.NewBinding(
@@ -38,12 +77,12 @@ func newDelegateKeyMap() *delegateKeyMap {
 	return &delegateKeyMap{
 		choose: key.NewBinding(
 			key.WithKeys("enter"),
-			key.WithHelp("enter", "choose"),
+			key.WithHelp("enter", "open"),
 		),
 	}
 }
 
-func newItemDelegate(keys *delegateKeyMap, styles *styles) list.DefaultDelegate {
+func newItemDelegate(keys *delegateKeyMap, styles *styles, state *openingState) itemDelegate {
 	d := list.NewDefaultDelegate()
 
 	d.SetHeight(4)
@@ -57,11 +96,8 @@ func newItemDelegate(keys *delegateKeyMap, styles *styles) list.DefaultDelegate 
 		BorderLeftForeground(lipgloss.Magenta)
 
 	d.UpdateFunc = func(msg tea.Msg, m *list.Model) tea.Cmd {
-		var title string
-
-		if i, ok := m.SelectedItem().(item); ok {
-			title = i.Title()
-		} else {
+		i, ok := m.SelectedItem().(item)
+		if !ok {
 			return nil
 		}
 
@@ -69,7 +105,11 @@ func newItemDelegate(keys *delegateKeyMap, styles *styles) list.DefaultDelegate 
 		case tea.KeyPressMsg:
 			switch {
 			case key.Matches(msg, keys.choose):
-				return m.NewStatusMessage(styles.statusMessage.Render("You chose " + title))
+				state.index = m.Index()
+				return tea.Batch(
+					openURL("https://"+i.url),
+					state.spinner.Tick,
+				)
 			}
 		}
 
@@ -80,7 +120,7 @@ func newItemDelegate(keys *delegateKeyMap, styles *styles) list.DefaultDelegate 
 		return []key.Binding{keys.choose}
 	}
 
-	return d
+	return itemDelegate{DefaultDelegate: d, state: state}
 }
 
 func (m *model) updateListProperties() {
