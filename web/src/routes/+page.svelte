@@ -39,6 +39,7 @@
       swe based in the philippines, currently @ cortico.
     </p>
     <p class="description">enjoyer of terminals, tuis, and design.</p>
+    <p class="description ssh">ssh tui.arvingarcia.com</p>
     <ul class="social-list">
       {#each socials as social, i (social)}
         <li class="social">
@@ -121,6 +122,10 @@
     .description {
       color: var(--white);
     }
+    .description.ssh {
+      margin-top: 1.5rem;
+      color: var(--bright-green);
+    }
   }
   .social-list {
     margin-top: 2rem;
@@ -136,11 +141,7 @@
     gap: 2rem;
     text-transform: lowercase;
   }
-  .blog .description {
-    margin-top: -1.25rem;
-  }
-  .separator,
-  .rss {
+  .separator {
     color: var(--white);
   }
   .article-list {
