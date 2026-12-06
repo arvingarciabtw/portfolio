@@ -1,10 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"os/exec"
 	"runtime"
-	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -28,14 +26,19 @@ func openURL(url string) tea.Cmd {
 		}
 
 		start := time.Now()
-		out, err := cmd.CombinedOutput()
-		if err != nil {
-			if msg := strings.TrimSpace(string(out)); msg != "" {
-				err = fmt.Errorf("%w: %s", err, msg)
-			}
+		if err := cmd.Start(); err != nil {
+			return openedMsg{err: err}
 		}
 
-		// Keep the spinner visible for a moment even if the opener returns fast.
+		done := make(chan error, 1)
+		go func() { done <- cmd.Wait() }()
+
+		var err error
+		select {
+		case err = <-done:
+		case <-time.After(3 * time.Second):
+		}
+
 		if elapsed := time.Since(start); elapsed < 600*time.Millisecond {
 			time.Sleep(600*time.Millisecond - elapsed)
 		}
