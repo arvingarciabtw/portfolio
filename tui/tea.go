@@ -1,9 +1,10 @@
 package main
 
 import (
+	"strings"
+
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
-	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"charm.land/ssh"
@@ -36,19 +37,38 @@ func (m model) headerHeight() int {
 	return lipgloss.Height(m.headerView())
 }
 
+func (m model) tabsString() string {
+	tabs := make([]string, len(m.lists))
+	for i, l := range m.lists {
+		style := m.styles.tab
+		if i == m.active {
+			style = m.styles.activeTab(l.accent)
+		}
+		tabs[i] = style.Render(l.name)
+	}
+	return strings.Join(tabs, "   ")
+}
+
+func (m *model) syncTabs() {
+	title := m.tabsString()
+	for i := range m.lists {
+		m.lists[i].list.Title = title
+		m.lists[i].list.Styles.Title = lipgloss.NewStyle()
+		m.lists[i].list.Styles.TitleBar = m.styles.tabBar
+	}
+}
+
 func (m model) View() tea.View {
 	v := tea.NewView(m.styles.app.Render(lipgloss.JoinVertical(
 		lipgloss.Left,
 		m.headerView(),
-		m.list.View(),
+		m.lists[m.active].list.View(),
 	)))
 	v.AltScreen = true
 	return v
 }
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	var cmds []tea.Cmd
-
 	switch msg := msg.(type) {
 	case tea.BackgroundColorMsg:
 		m.darkBG = msg.IsDark()
@@ -60,40 +80,37 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.updateListProperties()
 		return m, nil
 
-	case spinner.TickMsg:
-		var cmd tea.Cmd
-		m.opening.spinner, cmd = m.opening.spinner.Update(msg)
-		if m.opening.index < 0 {
-			return m, nil
-		}
-		return m, cmd
-
-	case openedMsg:
-		m.opening.index = -1
-		if msg.err != nil {
-			return m, m.list.NewStatusMessage(m.styles.statusMessage.Render("could not open: " + msg.err.Error()))
+	case clearCopiedMsg:
+		// Only the newest timer may remove the checkmark.
+		if msg.seq == m.copied.seq {
+			m.copied.url = ""
 		}
 		return m, nil
-	}
 
-	switch msg := msg.(type) {
 	case tea.KeyPressMsg:
 		// Don't match any of the keys below if we're actively filtering.
-		if m.list.FilterState() == list.Filtering {
+		if m.lists[m.active].list.FilterState() == list.Filtering {
 			break
 		}
 
 		switch {
 		case key.Matches(msg, m.keys.toggleHelpMenu):
-			m.list.SetShowHelp(!m.list.ShowHelp())
+			m.lists[m.active].list.SetShowHelp(!m.lists[m.active].list.ShowHelp())
+			return m, nil
+		case key.Matches(msg, m.keys.nextList):
+			m.active = (m.active + 1) % len(m.lists)
+			m.syncTabs()
+			return m, nil
+		case key.Matches(msg, m.keys.prevList):
+			m.active = (m.active - 1 + len(m.lists)) % len(m.lists)
+			m.syncTabs()
 			return m, nil
 		}
 	}
 
 	// This will also call our delegate's update function.
-	newListModel, cmd := m.list.Update(msg)
-	m.list = newListModel
-	cmds = append(cmds, cmd)
+	newListModel, cmd := m.lists[m.active].list.Update(msg)
+	m.lists[m.active].list = newListModel
 
-	return m, tea.Batch(cmds...)
+	return m, cmd
 }
