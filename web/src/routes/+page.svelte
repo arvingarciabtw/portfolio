@@ -124,7 +124,7 @@
     }
     .description.ssh {
       margin-top: 1.5rem;
-      color: var(--bright-green);
+      color: var(--bright-blue);
     }
   }
   .social-list {
