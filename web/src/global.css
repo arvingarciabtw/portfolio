@@ -201,9 +201,10 @@ html {
 
 /* fonts */
 @font-face {
-	font-family: 'commit-mono';
+	/* font-family: 'commit-mono'; */
+	font-family: 'Fantasque Sans Mono Regular';
 	font-display: block;
-	src: url('/fonts/commit-mono-vf.woff2') format('woff2');
+	src: url('/fonts/fantasque-sans-mono-regular.woff2') format('woff2');
 }
 
 /* animations */
@@ -293,7 +294,7 @@ html {
 	place-items: center;
 	scrollbar-color: var(--bright-black) var(--black);
 	background: var(--black);
-	font-size: 0.875rem;
+	font-size: 0.938rem;
 	-ms-overflow-style: none;
 	scrollbar-width: none;
 	scroll-behavior: smooth;
@@ -305,7 +306,7 @@ body {
 	flex-direction: column;
 	background: var(--scanlines), var(--black);
 	color: var(--bright-white);
-	font-family: 'commit-mono', monospace;
+	font-family: 'Fantasque Sans Mono Regular', monospace;
 }
 ul,
 ol {
