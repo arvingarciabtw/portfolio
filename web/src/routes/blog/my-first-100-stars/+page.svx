@@ -4,60 +4,9 @@ description: "Talking about my first 100 stars on GitHub!"
 pubDate: "Jul 12, 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
+For the past month, I've been gradually working on [ditto](https://github.com/arvingarciabtw/ditto), a system-wide ASCII keyboard visualizer. And about a week ago, the repository reached over 100 stars! I know it's mostly just a vanity metric, but I can't help but feel a little bit of joy that a handful of people found the project interesting enough that they'd give it a star.
 
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-For the past month, I've been gradually working on 
-<Navigable 
-  content={"ditto"}
-  href={"https://github.com/arvingarciabtw/ditto"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, a system-wide ASCII keyboard visualizer. And about a week ago, the repository reached over 100 stars! I know it's mostly just a vanity metric, but I can't help but feel a little bit of joy that a handful of people found the project interesting enough that they'd give it a star.
-</p>
-
-<p>
-Its not just the stars though, but also the fact that some people went out of their way to open up issues and PRs. Stuff like 
-<Navigable 
-  content={"improving the codebase"}
-  href={"https://github.com/arvingarciabtw/ditto/issues/1"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> and implementing 
-<Navigable 
-  content={"Nix support"}
-  href={"https://github.com/arvingarciabtw/ditto/pull/3"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. It's really cool that people want to see more out of the project!
-</p>
+Its not just the stars though, but also the fact that some people went out of their way to open up issues and PRs. Stuff like [improving the codebase](https://github.com/arvingarciabtw/ditto/issues/1) and implementing [Nix support](https://github.com/arvingarciabtw/ditto/pull/3). It's really cool that people want to see more out of the project!
 
 Not just on GitHub though, but I've also heard a lot of really nice suggestions from people online. I've mainly posted about this project over at different subreddits, and users suggested a couple of cool ideas. Ones that I'm working on right now are adding a keycast mode, implementing a smoother style with box drawing characters, and applying layers.
 

@@ -5,30 +5,6 @@ pubDate: "Sep 27, 2026"
 ---
 
 <script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-  0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-	9: 0,
-  10: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-
 const refs = [
   {
     content: "html elements reference",
@@ -51,18 +27,7 @@ const refs = [
 
 I know that there are a lot of HTML elements out there apart from your typical `div`s and `p`s, but I've forgotten them all as it's been a while since I've went over them when I first began learning web dev.
 
-<p>
-So, I recently re-read the 
-<Navigable 
-  content={"HTML elements reference"}
-  href={"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> at MDN Web Docs, and I was a bit surprised at some of the stuff I've seen. Feel free to go over the list yourself, but I'm more so writing this as a reminder to myself, and maybe an interesting little nugget for any readers.
-</p>
+So, I recently re-read the [HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements) at MDN Web Docs, and I was a bit surprised at some of the stuff I've seen. Feel free to go over the list yourself, but I'm more so writing this as a reminder to myself, and maybe an interesting little nugget for any readers.
 
 ## section
 
@@ -102,48 +67,13 @@ This to me doesn't really have much value. `menu` is basically just `ul`, but na
 
 > Represents a span of inline text denoting textual user input from a keyboard, voice input, or any other text entry device.
 
-<p>
-But, I have found it useful for my own personal site
-which visualizes pressed keys in the footer, as well as the home page of another project of mine, 
-<Navigable 
-  content={"ditto"}
-  href={"https://ditto.arvingarcia.com"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>.
-</p>
+But, I have found it useful for my own personal site which visualizes pressed keys in the footer, as well as the home page of another project of mine, [ditto](https://ditto.arvingarcia.com).
 
 ## mark
 
-<p>
-I have not used this personally, but it seems very useful! In particular, its 
-<Navigable 
-  content={"info page"}
-  href={"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
-in the docs shows a very good example: using <code>mark</code> to highlight search keywords.
-</p>
+I have not used this personally, but it seems very useful! In particular, its [info page](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark) in the docs shows a very good example: using `mark` to highlight search keywords.
 
-<p>
-I'll keep this in mind if I ever make some sort of docs site that involves a search control, similar to 
-<Navigable 
-  content={"svelte.dev"}
-  href={"https://svelte.dev"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. Looking at the DOM of the Svelte site, they actually use <code>mark</code> for the highlighting, which is pretty neat.
-</p>
+I'll keep this in mind if I ever make some sort of docs site that involves a search control, similar to [svelte.dev](https://svelte.dev). Looking at the DOM of the Svelte site, they actually use `mark` for the highlighting, which is pretty neat.
 
 ## time
 
@@ -151,18 +81,7 @@ Another one that I should've been using, but I don't think I've ever used the `t
 
 ## del and ins
 
-<p>
-These two are also quite niche in usage, but the <code>ins</code> 
-<Navigable 
-  content={"info page"}
-  href={"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> shows a good use case: deletion and insertion of lines, similar to code diffs.
-</p>
+These two are also quite niche in usage, but the `ins` [info page](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ins) shows a good use case: deletion and insertion of lines, similar to code diffs.
 
 There's tons more in the reference list that could be useful, but these are the ones that caught my eye and I could see using in the future.
 
@@ -173,15 +92,9 @@ I hope this was useful! Time to start putting `h1`s in your `section`s if you ha
 <ul>
   {#each refs as r, i (r)}
     <li>
-      <Navigable 
-        content={r.content}
-        href={r.href}
-        external={true}
-        row={7 + i}
-        idx={0}
-        underlined={true}
-        multi={false}
-      />
+      <a href={r.href} rel="external noopener noreferrer">
+        {r.content}
+      </a>
     </li>
   {/each}
 </ul>

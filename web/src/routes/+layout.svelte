@@ -4,12 +4,7 @@
   import faviconForLight from "#lib/assets/favicon-for-light.png";
   import faviconForDark from "#lib/assets/favicon-for-dark.png";
   import { font } from "#lib/helpers/fonts.js";
-  import {
-    execute,
-    move,
-    navigate,
-    resetColumnMemory,
-  } from "#lib/helpers/navigation.js";
+  import { execute, move, navigate } from "#lib/helpers/navigation.js";
   import { scroll } from "#lib/helpers/scroll.js";
   import { settings } from "#lib/helpers/settings.js";
   import { theme } from "#lib/helpers/theme.js";
@@ -49,13 +44,11 @@
         scroll.reset();
         G.activeRow = 1;
         G.activeIndex = 0;
-        resetColumnMemory();
         break;
       case "p":
         scroll.reset();
         G.activeRow = 1;
         G.activeIndex = 0;
-        resetColumnMemory();
         break;
       case "t":
         theme.mode(currentTheme);

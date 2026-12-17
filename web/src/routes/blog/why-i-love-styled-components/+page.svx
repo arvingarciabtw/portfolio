@@ -4,41 +4,9 @@ description: "A blog article on explaining why styled-components are great, desp
 pubDate: "Mar 01, 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
 > CSS for the &lt;Component> Age. Styling your way with speed, strong typing, and flexibility.
 
-<p>
-For the past couple months, I've learned a few ways of styling my apps. Namely: Good ol' plain CSS, CSS Modules, and Tailwind. Recently though, I've picked up 
-<Navigable 
-  content={"styled-components"}
-  href={"https://styled-components.com/"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. And out of the four that I know so far, styled-components is my go-to. I've been loving it so much, I even migrated an entire project from Tailwind to styled-components!
-</p>
+For the past couple months, I've learned a few ways of styling my apps. Namely: Good ol' plain CSS, CSS Modules, and Tailwind. Recently though, I've picked up [styled-components](https://styled-components.com/). And out of the four that I know so far, styled-components is my go-to. I've been loving it so much, I even migrated an entire project from Tailwind to styled-components!
 
 Alright, so why do I love styled-components?
 
@@ -237,39 +205,8 @@ The lack of syntax highlighting might bother you. Thankfully, there are plugins 
 
 From what I've read online though, it seems that most developers have been moving away from CSS-in-JS approaches like styled-components. It's unfortunate, but I'll still keep using it going forward. At its core, its really just CSS. Core CSS skills are still transferable, so it's not much of a problem, should I ever need to make a switch.
 
-<p>
-To clear up some misconceptions: it seems that a number of developers think that styled-components is not maintained anymore. The primary maintainer has clarified that this is 
-<Navigable 
-  content={"not the case"}
-  href={"https://github.com/orgs/styled-components/discussions/5657"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. Also, in the past, styled-components did not support React Server Components, but now 
-<Navigable 
-  content={"it does"}
-  href={"https://styled-components.com/docs/advanced#react-server-components"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>!
-</p>
+To clear up some misconceptions: it seems that a number of developers think that styled-components is not maintained anymore. The primary maintainer has clarified that this is [not the case](https://github.com/orgs/styled-components/discussions/5657). Also, in the past, styled-components did not support React Server Components, but now [it does](https://styled-components.com/docs/advanced#react-server-components)!
 
-<p>
-I've yet to try alternatives, that are supposedly much more performant, like 
-<Navigable 
-  content={"Linaria"}
-  href={"https://github.com/callstack/linaria"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. Linaria processes styles during build time, whereas styled-components injects styles at runtime, increasing the bundle size to 11kB gzipped. For now though, I'll stick with styled-components due to its wide adoption compared to its other counterparts.
-</p>
+I've yet to try alternatives, that are supposedly much more performant, like [Linaria](https://github.com/callstack/linaria). Linaria processes styles during build time, whereas styled-components injects styles at runtime, increasing the bundle size to 11kB gzipped. For now though, I'll stick with styled-components due to its wide adoption compared to its other counterparts.
 
 Hopefully you saw some positives with styled-components!

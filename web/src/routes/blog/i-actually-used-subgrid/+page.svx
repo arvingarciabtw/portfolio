@@ -4,75 +4,9 @@ description: "I didn't think I would ever use subgrid, but here I am!"
 pubDate: "Aug 16, 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
+I'm someone who likes to learn about these new not-so-popular CSS things. One example is [squircle](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/corner-shape-value#squircle), which I'd love to use when it gets enough browser support. Another one of these is [subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid), which is baseline widely available. I've never found a use case for this though... until this week!
 
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-	9: 0,
-	10: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-I'm someone who likes to learn about these new not-so-popular CSS things. One example is 
-<Navigable 
-  content={"squircle"}
-  href={"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/corner-shape-value#squircle"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, which I'd love to use when it gets enough browser support. Another one of these is 
-<Navigable 
-  content={"subgrid"}
-  href={"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, which is baseline widely available. I've never found a use case for this though... until this week!
-</p>
-
-<p>
-I've recently been working on 
-<Navigable 
-  content={"BetterCalapan"}
-  href={"https://bettercalapan.org"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, an open-source LGU initiative for providing better digital services to the people of Calapan. To have a place where people can see where development efforts are being done, I decided to have a simple 
-<Navigable 
-  content={"roadmap"}
-  href={"https://roadmap.bettercalapan.org"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> website.
-</p>
+I've recently been working on [BetterCalapan](https://bettercalapan.org), an open-source LGU initiative for providing better digital services to the people of Calapan. To have a place where people can see where development efforts are being done, I decided to have a simple [roadmap](https://roadmap.bettercalapan.org) website.
 
 Admittedly, I've never really worked a lot with table layouts, but it seemed simple enough. Just put grid on the rows, align the items how I want to, that's about it. A problem that stumped me though is that whenever I tried to scroll the overflowed contents of the table, the row's styles were being cut off!
 
@@ -118,62 +52,18 @@ Now table owns the only column definition, and every row just plugs into it inst
 
 I'd read about subgrid before, usually for lining up card layouts, but it never really clicked why I'd use it over a plain grid. This was the first time subgrid wasn't just nice to have, it was the only real fix. Felt good to finally have a reason to use it.
 
-<p>
-If you want to poke at the fix yourself, the roadmap site is live 
-<Navigable 
-  content={"here"}
-  href={"https://roadmap.bettercalapan.org"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, and the 
-<Navigable 
-  content={"source code"}
-  href={"https://github.com/bettercalapan/roadmap"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> is over on GitHub.
-</p>
+If you want to poke at the fix yourself, the roadmap site is live [here](https://roadmap.bettercalapan.org), and the [source code](https://github.com/bettercalapan/roadmap) is over on GitHub.
 
 ## RESOURCES
 
 <ul>
 <li>
-<Navigable 
-  content={"subgrid"}
-  href={"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid"}
-  external={true}
-  row={8}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid"} rel="external noopener noreferrer">subgrid</a>
 </li>
 <li>
-<Navigable 
-  content={"portal"}
-  href={"https://bettercalapan.org"}
-  external={true}
-  row={9}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://bettercalapan.org"} rel="external noopener noreferrer">portal</a>
 </li>
 <li>
-<Navigable 
-  content={"roadmap"}
-  href={"https://roadmap.bettercalapan.org"}
-  external={true}
-  row={10}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://roadmap.bettercalapan.org"} rel="external noopener noreferrer">roadmap</a>
 </li>
 </ul>

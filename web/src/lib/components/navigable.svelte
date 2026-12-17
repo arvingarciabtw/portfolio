@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { page } from "$app/state";
   import { global as G, pageMaps } from "#lib/stores/global.svelte.js";
-  import { navigate, nextPosition } from "#lib/helpers/navigation.js";
+  import { navigate } from "#lib/helpers/navigation.js";
 
   let shake = $state({
     left: false,
@@ -24,18 +24,9 @@
 
   const isActive = $derived(row == G.activeRow && idx == G.activeIndex);
   const isBlog = $derived(page.url.pathname.startsWith("/blog/"));
-  const inContentColumn = $derived(G.activeRow > 0 && G.activeIndex === 0);
-  const inTocColumn = $derived(G.activeRow > 0 && G.activeIndex === 1);
-  // Blog posts have two columns: article links (idx 0) and TOC links (idx 1).
-  // Only mark the remembered item in the column that is not active.
-  const isLastVisited = $derived(
-    isBlog
-      ? row > 0 &&
-          ((!inContentColumn && idx === 0 && row === G.lastContentRow) ||
-            (!inTocColumn && idx === 1 && row === G.lastTocRow))
-      : G.indexMap[row] === idx && row != G.activeRow,
+  const showLastVisited = $derived(
+    !isBlog && multi && G.indexMap[row] === idx && row != G.activeRow,
   );
-  const showLastVisited = $derived(isLastVisited && (multi || isBlog));
 
   function setPageMap() {
     switch (page.url.pathname) {
@@ -50,28 +41,6 @@
 
   function navigationListener(e: KeyboardEvent) {
     if (!isActive) return;
-
-    if (isBlog) {
-      switch (e.key) {
-        case "h":
-        case "ArrowLeft":
-          shake.left = !nextPosition("left", row, idx);
-          break;
-        case "j":
-        case "ArrowDown":
-          shake.down = !nextPosition("down", row, idx);
-          break;
-        case "k":
-        case "ArrowUp":
-          shake.up = !nextPosition("up", row, idx);
-          break;
-        case "l":
-        case "ArrowRight":
-          shake.right = !nextPosition("right", row, idx);
-          break;
-      }
-      return;
-    }
 
     const rowMatches = row == G.activeRow;
     const idxMatches = idx == G.activeIndex;
@@ -137,14 +106,6 @@
   data-row={row}
   data-idx={idx}
   onmousedown={() => {
-    if (isBlog && row > 0) {
-      if (idx === 0) {
-        G.lastContentRow = row;
-      } else if (idx === 1) {
-        G.lastTocRow = row;
-      }
-    }
-
     G.activeRow = row;
     G.activeIndex = idx;
     navigate(href);

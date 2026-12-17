@@ -1,9 +1,6 @@
 import { goto } from "$app/navigation";
 import { global as G, pageMaps } from "#lib/stores/global.svelte.js";
 
-type Direction = "left" | "right" | "up" | "down";
-type Position = { row: number; idx: number };
-
 function isVisible(el: HTMLElement): boolean {
   const check = (el as HTMLElement & { checkVisibility?: () => boolean })
     .checkVisibility;
@@ -26,83 +23,9 @@ function getNavigable(row: number, idx: number): HTMLAnchorElement | null {
   );
 }
 
-export function isBlogPage(): boolean {
-  return typeof globalThis.location !== "undefined" &&
-    globalThis.location.pathname.startsWith("/blog/");
-}
-
-export function resetColumnMemory() {
-  G.lastContentRow = 1;
-  G.lastTocRow = null;
-}
-
-function rememberPosition(row: number, idx: number) {
-  if (row === 0) return;
-
-  if (idx === 0) {
-    G.lastContentRow = row;
-  } else if (idx === 1) {
-    G.lastTocRow = row;
-  }
-}
-
-export function nextPosition(
-  direction: Direction,
-  row: number,
-  idx: number,
-): Position | null {
-  switch (direction) {
-    case "down":
-      if (row === 0) {
-        return getNavigable(1, 0) ? { row: 1, idx: 0 } : null;
-      }
-
-      return getNavigable(row + 1, idx) ? { row: row + 1, idx } : null;
-    case "up":
-      if (row === 0) return null;
-
-      if (row === 1) {
-        return getNavigable(0, 0) ? { row: 0, idx: 0 } : null;
-      }
-
-      return getNavigable(row - 1, idx) ? { row: row - 1, idx } : null;
-    case "left": {
-      if (row === 0) {
-        const next = idx - 1;
-        return getNavigable(0, next) ? { row: 0, idx: next } : null;
-      }
-
-      if (idx === 0) return null;
-
-      if (G.lastContentRow !== null && getNavigable(G.lastContentRow, 0)) {
-        return { row: G.lastContentRow, idx: 0 };
-      }
-
-      return getNavigable(1, 0) ? { row: 1, idx: 0 } : null;
-    }
-    case "right": {
-      if (row === 0) {
-        const next = idx + 1;
-        return getNavigable(0, next) ? { row: 0, idx: next } : null;
-      }
-
-      if (idx === 1) return null;
-
-      if (G.lastTocRow !== null && getNavigable(G.lastTocRow, 1)) {
-        return { row: G.lastTocRow, idx: 1 };
-      }
-
-      return getNavigable(1, 1) ? { row: 1, idx: 1 } : null;
-    }
-  }
-
-  return null;
-}
-
 function resetForRoute(path: string) {
   G.activeRow = 1;
   G.activeIndex = 0;
-  resetColumnMemory();
 
   switch (path) {
     case "/":
@@ -151,14 +74,8 @@ export function render(e: KeyboardEvent): {
     };
   }
 
-  const isExternal = navigable.target === "_blank";
-
-  if (!isExternal) {
-    resetColumnMemory();
-  }
-
   return {
-    external: isExternal,
+    external: navigable.target === "_blank",
     path: target.pathname,
   };
 }
@@ -170,18 +87,7 @@ export const move = {
     if (G.activeRow === 0) {
       if (G.activeIndex > 0) {
         G.activeIndex--;
-      }
-      render(e);
-      return;
-    }
-
-    if (isBlogPage()) {
-      const next = nextPosition("left", G.activeRow, G.activeIndex);
-
-      if (next) {
-        G.activeRow = next.row;
-        G.activeIndex = next.idx;
-        rememberPosition(next.row, next.idx);
+        render(e);
       }
       return;
     }
@@ -193,17 +99,6 @@ export const move = {
   down: (e: KeyboardEvent) => {
     e.preventDefault();
 
-    if (isBlogPage()) {
-      const next = nextPosition("down", G.activeRow, G.activeIndex);
-
-      if (next) {
-        G.activeRow = next.row;
-        G.activeIndex = next.idx;
-        rememberPosition(next.row, next.idx);
-      }
-      return;
-    }
-
     if (G.activeRow < G.maxRow) {
       if (G.maxRowIndex > 0) {
         G.indexMap[G.activeRow] = G.activeIndex;
@@ -214,17 +109,6 @@ export const move = {
   },
   up: (e: KeyboardEvent) => {
     e.preventDefault();
-
-    if (isBlogPage()) {
-      const next = nextPosition("up", G.activeRow, G.activeIndex);
-
-      if (next) {
-        G.activeRow = next.row;
-        G.activeIndex = next.idx;
-        rememberPosition(next.row, next.idx);
-      }
-      return;
-    }
 
     if (G.activeRow > 0) {
       if (G.maxRowIndex > 0) {
@@ -240,18 +124,7 @@ export const move = {
     if (G.activeRow === 0) {
       if (G.activeIndex < G.maxRowIndex) {
         G.activeIndex++;
-      }
-      render(e);
-      return;
-    }
-
-    if (isBlogPage()) {
-      const next = nextPosition("right", G.activeRow, G.activeIndex);
-
-      if (next) {
-        G.activeRow = next.row;
-        G.activeIndex = next.idx;
-        rememberPosition(next.row, next.idx);
+        render(e);
       }
       return;
     }

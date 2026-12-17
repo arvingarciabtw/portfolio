@@ -4,65 +4,11 @@ description: "A blog article explaining how to implement authentication with Pas
 pubDate: "Nov 16 2025"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-Continuing with the 
-<Navigable 
-  content={"Node.js course"}
-  href={"https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, this week I'll dive into authentication! Specifically, 
-<Navigable 
-  content={"Passport.js"}
-  href={"https://www.passportjs.org/"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, which is authentication middleware for Node.js.
-</p>
+Continuing with the [Node.js course](https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs), this week I'll dive into authentication! Specifically, [Passport.js](https://www.passportjs.org/), which is authentication middleware for Node.js.
 
 Authentication is one of those topics that initially seemed quite intimidating to me. There's sessions, cookies, tokens, hashing, salting... it can get overwhelming pretty quickly. But, breaking it down into smaller concepts made it a lot more manageable.
 
-<p>
-From the 
-<Navigable 
-  content={"Passport.js documentation"}
-  href={"https://www.passportjs.org/"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>:
-</p>
+From the [Passport.js documentation](https://www.passportjs.org/):
 
 > "Passport is authentication middleware for Node.js. Extremely flexible and modular, Passport can be unobtrusively dropped in to any Express-based web application."
 
@@ -324,37 +270,6 @@ One thing to keep in mind with JWT is that tokens can't be invalidated on the se
 
 I will say though, implementing authentication for the first time was quite challenging. There were moments where I wasn't entirely sure if I was doing things correctly, especially when it came to securely storing passwords and managing tokens. But, reading through the documentation and following along with examples really helped solidify my understanding.
 
-<p>
-This 
-<Navigable 
-  content={"documentation"}
-  href={"https://www.passportjs.org/concepts/authentication/strategies/"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> from Passport.js is incredibly helpful for understanding how strategies work. Also, this 
-<Navigable 
-  content={"introduction to JWT"}
-  href={"https://jwt.io/introduction"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> gives a great overview of how JSON Web Tokens work under the hood.
-</p>
+This [documentation](https://www.passportjs.org/concepts/authentication/strategies/) from Passport.js is incredibly helpful for understanding how strategies work. Also, this [introduction to JWT](https://jwt.io/introduction) gives a great overview of how JSON Web Tokens work under the hood.
 
-<p>
-That's about it for this week! Authentication was definitely one of the more complex topics I've tackled so far, but it's also one of the most important ones to understand. Next week, I'll talk about 
-<Navigable 
-  content={"Prisma"}
-  href={"https://www.prisma.io/"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, which I've been liking a lot!
-</p>
+That's about it for this week! Authentication was definitely one of the more complex topics I've tackled so far, but it's also one of the most important ones to understand. Next week, I'll talk about [Prisma](https://www.prisma.io/), which I've been liking a lot!

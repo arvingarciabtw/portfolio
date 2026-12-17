@@ -4,52 +4,9 @@ description: "A blog article explaining how state and rendering works in React."
 pubDate: "Oct 12 2025"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
+I took a break from [The Odin Project](https://www.theodinproject.com) for about a month, but I'm ready to dive back in from where I left off. In my last article, I talked about React basics, so this time I'll talk about what I've learned so far on state and how rendering works.
 
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-I took a break from 
-<Navigable 
-  content={"The Odin Project"}
-  href={"https://www.theodinproject.com"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> for about a month, but I'm ready to dive back in from where I left off. In my last article, I talked about React basics, so this time I'll talk about what I've learned so far on state and how rendering works.
-</p>
-
-<p>
-Since it has been a while, I needed a refresher on React, so this 
-<Navigable 
-  content={"resource"}
-  href={"https://react.dev/learn"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> helped a lot! For people that want to learn React, I recommend taking a look at this as it teaches you all that you need to know in greater detail than what I will try to explain here.
-</p>
+Since it has been a while, I needed a refresher on React, so this [resource](https://react.dev/learn) helped a lot! For people that want to learn React, I recommend taking a look at this as it teaches you all that you need to know in greater detail than what I will try to explain here.
 
 But before we talk about state, it's important to know how "rendering" works in React. Before components are displayed on the screen, they have to be rendered by React. There's essentially three steps to requesting and serving UI:
 
@@ -103,28 +60,6 @@ function click() {
 
 At first glance, it seems that when this function is called, we update our state three times so we get three re-renders, and ultimately the value of our state variable gets increased by 3. But, it only actually increases by 1!
 
-<p>
-Now, I don't want this article to be too long so I won't explain the gist of it, but this 
-<Navigable 
-  content={"lesson"}
-  href={"https://react.dev/learn/queueing-a-series-of-state-updates"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> from the resource I mentioned before goes into great detail on why this is the case. I also urge you to read about the other lessons there concerning state, as it is explained very well and there are even exercises.
-</p>
+Now, I don't want this article to be too long so I won't explain the gist of it, but this [lesson](https://react.dev/learn/queueing-a-series-of-state-updates) from the resource I mentioned before goes into great detail on why this is the case. I also urge you to read about the other lessons there concerning state, as it is explained very well and there are even exercises.
 
-<p>
-And that's about it! I actually wanted to also talk about effects in this article, but I noticed it was already getting slightly too lengthy. So, I'll talk about it next time once I complete this 
-<Navigable 
-  content={"memory card game"}
-  href={"https://github.com/arvingarciabtw/the-odin-project/tree/main/full-stack-javascript/fsj-04-react/22-memory-card"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> that I'm building.
-</p>
+And that's about it! I actually wanted to also talk about effects in this article, but I noticed it was already getting slightly too lengthy. So, I'll talk about it next time once I complete this [memory card game](https://github.com/arvingarciabtw/the-odin-project/tree/main/full-stack-javascript/fsj-04-react/22-memory-card) that I'm building.

@@ -5,39 +5,6 @@ pubDate: "Nov 21 2026"
 ---
 
 <script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-	9: 0,
-	10: 0,
-	11: 0,
-	12: 0,
-	13: 0,
-	14: 0,
-	15: 0,
-	16: 0,
-	17: 0,
-	18: 0,
-	19: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-
 const refs = [
   {
     content: "nixos",
@@ -78,97 +45,17 @@ const refs = [
 ]
 </script>
 
-<p>
-Previously, I was on 
-<Navigable 
-  content={"Arch"}
-  href={"https://archlinux.org/"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> with 
-<Navigable 
-  content={"Hyprland"}
-  href={"https://hypr.land/"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. Whenever I had to copy over my config to another machine, there were often a sizable number of steps that I'd need to do, and it was usually pretty tedious and annoying.
-</p>
+Previously, I was on [Arch](https://archlinux.org/) with [Hyprland](https://hypr.land/). Whenever I had to copy over my config to another machine, there were often a sizable number of steps that I'd need to do, and it was usually pretty tedious and annoying.
 
-<p>
-A couple of months ago, I made a switch to 
-<Navigable 
-  content={"NixOS"}
-  href={"https://nixos.org/"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, using 
-<Navigable 
-  content={"Niri"}
-  href={"https://niri-wm.github.io/niri/"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> as my window manager and 
-<Navigable 
-  content={"Noctalia"}
-  href={"https://noctalia.dev/"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> as my desktop shell. I only had it on my laptop though, until last week where I decided to completely migrate my desktop to use this config as well.
-</p>
+A couple of months ago, I made a switch to [NixOS](https://nixos.org/), using [Niri](https://niri-wm.github.io/niri/) as my window manager and [Noctalia](https://noctalia.dev/) as my desktop shell. I only had it on my laptop though, until last week where I decided to completely migrate my desktop to use this config as well.
 
 Now, my entire setup, dotfiles included, lives in a single git repo. And because of that, porting over everything to my desktop was much easier!
 
 ## What made it easy
 
-<p>
-To people who are still new to nixos and want to make sense of it simply, I recommend 
-<Navigable 
-  content={"nixmap"}
-  href={"https://vimjoyer.com/nixmap/"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. It's made by 
-<Navigable 
-  content={"Vimjoyer"}
-  href={"https://www.youtube.com/@vimjoyer"}
-  external={true}
-  row={8}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, and he makes great educational videos on NixOS as well.
-</p>
+To people who are still new to nixos and want to make sense of it simply, I recommend [nixmap](https://vimjoyer.com/nixmap/). It's made by [Vimjoyer](https://www.youtube.com/@vimjoyer), and he makes great educational videos on NixOS as well.
 
-<p>
-Anyways, that being said, I use NixOS with flakes and 
-<Navigable 
-  content={"Home Manager"}
-  href={"https://github.com/nix-community/home-manager"}
-  external={true}
-  row={9}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>.
-</p>
+Anyways, that being said, I use NixOS with flakes and [Home Manager](https://github.com/nix-community/home-manager).
 
 Put simply, a flake is a way to pin all of your dependencies. In my case, that's `nixpkgs`, Home Manager, and a few other inputs like Noctalia. The exact versions are locked in a `flake.lock` file, so both of my machines are built from the same inputs.
 
@@ -178,18 +65,7 @@ Everything else is organized into shared modules. Networking, hardware support, 
 
 ## steps
 
-<p>
-Here's a link to my 
-<Navigable 
-  content={"nixos"}
-  href={"https://github.com/arvingarciabtw/nixos"}
-  external={true}
-  row={10}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> config.
-</p>
+Here's a link to my [nixos](https://github.com/arvingarciabtw/nixos) config.
 
 1. Install NixOS on the new machine and generate its `hardware-configuration.nix`.
 2. Copy that file into `hosts/<new_host>/`.
@@ -213,15 +89,9 @@ That's about it. If you've been putting off making your dotfiles portable, consi
 <ul>
   {#each refs as r, i (r)}
     <li>
-      <Navigable 
-        content={r.content}
-        href={r.href}
-        external={true}
-        row={11 + i}
-        idx={0}
-        underlined={true}
-        multi={false}
-      />
+      <a href={r.href} rel="external noopener noreferrer">
+        {r.content}
+      </a>
     </li>
   {/each}
 </ul>

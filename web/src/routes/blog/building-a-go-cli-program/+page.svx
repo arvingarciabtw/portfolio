@@ -4,64 +4,9 @@ description: "A blog article on the basics of building a Go CLI program"
 pubDate: "Jun 14, 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
+I've recently been learning Go on [boot.dev](https://www.boot.dev/), and decided that I wanted to put into practice what I've been learning by building a simple (and silly) little CLI program.
 
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-I've recently been learning Go on 
-<Navigable 
-  content={"boot.dev"}
-  href={"https://www.boot.dev/"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, and decided that I wanted to put into practice what I've been learning by building a simple (and silly) little CLI program.
-</p>
-
-<p>
-I built 
-<Navigable 
-  content={"gitlarp"}
-  href={"https://github.com/arvingarciabtw/gitlarp"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, a tool to semi-automate your commits for a certain date range. I first conceived the idea from the recently popular slang term 
-<Navigable 
-  content={"larping"}
-  href={"https://www.urbandictionary.com/define.php?term=Larping"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. If for example you don't have any commits from January 1 to January 3, you just run on your terminal:
-</p>
+I built [gitlarp](https://github.com/arvingarciabtw/gitlarp), a tool to semi-automate your commits for a certain date range. I first conceived the idea from the recently popular slang term [larping](https://www.urbandictionary.com/define.php?term=Larping). If for example you don't have any commits from January 1 to January 3, you just run on your terminal:
 
 ```bash
 gitlarp -s "2026-01-01" -e "2026-01-03"
@@ -128,47 +73,15 @@ At the end of the day, what packages you'd use depends on what kind of program y
 
 <ul>
 <li>
-<Navigable 
-  content={"flag package"}
-  href={"https://pkg.go.dev/flag"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://pkg.go.dev/flag"} rel="external noopener noreferrer">flag package</a>
 </li>
 <li>
-<Navigable 
-  content={"os package"}
-  href={"https://pkg.go.dev/os"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://pkg.go.dev/os"} rel="external noopener noreferrer">os package</a>
 </li>
 <li>
-<Navigable 
-  content={"os/exec subpackage"}
-  href={"https://pkg.go.dev/os/exec"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://pkg.go.dev/os/exec"} rel="external noopener noreferrer">os/exec subpackage</a>
 </li>
 <li>
-<Navigable 
-  content={"gitlarp"}
-  href={"https://github.com/arvingarciabtw/gitlarp"}
-  external={true}
-  row={8}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://github.com/arvingarciabtw/gitlarp"} rel="external noopener noreferrer">gitlarp</a>
 </li>
 </ul>

@@ -4,24 +4,6 @@ description: "A blog article on implementing Better Auth for better authenticati
 pubDate: "Feb 01 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
 I've recently been learning Next.js by building a spaced repetition app. One of the features that it currently has, is authentication with Google and GitHub. For the authentication, I used Better Auth, and so far I found it much easier to use than NextAuth.
 
 From their official website:
@@ -30,18 +12,7 @@ From their official website:
 
 And Better Auth certainly is! It supports many popular frameworks, OAuth providers (like what I used, Google and GitHub), two factor authentication, and it even has a plugin ecosystem. To top it all off, it's super duper easy to use.
 
-<p>
-I'll only cover the simple stuff and what I've used in my own project. Though, here's a link to the 
-<Navigable 
-  content={"documentation"}
-  href={"https://www.better-auth.com/docs/introduction"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> if you're interested.
-</p>
+I'll only cover the simple stuff and what I've used in my own project. Though, here's a link to the [documentation](https://www.better-auth.com/docs/introduction) if you're interested.
 
 You first just install the package (with whatever package manager you want, in this case I use `pnpm`):
 

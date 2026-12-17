@@ -4,54 +4,9 @@ description: "A blog article on explaining the fundamentals of TypeScript."
 pubDate: "Nov 30 2025"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
+This week, I've been taking some time to learn the basics of [TypeScript](https://www.typescriptlang.org/). I've been hearing about it constantly, and after working with Prisma and seeing how helpful those type warnings were, I figured it was time to actually learn what TypeScript is all about.
 
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-This week, I've been taking some time to learn the basics of 
-<Navigable 
-  content={"TypeScript"}
-  href={"https://www.typescriptlang.org/"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. I've been hearing about it constantly, and after working with Prisma and seeing how helpful those type warnings were, I figured it was time to actually learn what TypeScript is all about.
-</p>
-
-<p>
-From the 
-<Navigable 
-  content={"TypeScript documentation"}
-  href={"https://www.typescriptlang.org/"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>:
-</p>
+From the [TypeScript documentation](https://www.typescriptlang.org/):
 
 > "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better
 > tooling at any scale."
@@ -331,55 +286,11 @@ I will say though, TypeScript does have a bit of a learning curve. There were mo
 like I was fighting the type system, especially when working with more complex types. But after
 getting through the initial friction, I can see why so many people prefer TypeScript over plain JavaScript.
 
-<p>
-This 
-<Navigable 
-  content={"TypeScript Handbook"}
-  href={"https://www.typescriptlang.org/docs/handbook/intro.html"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> is an excellent
-resource if you want to dive deeper. It covers everything from the basics to advanced topics.
-</p>
+This [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) is an excellent resource if you want to dive deeper. It covers everything from the basics to advanced topics.
 
 Overall, I'm glad I took the time to learn TypeScript. While it's not strictly necessary for everything,
 I can see how it would be incredibly helpful for larger projects where catching bugs early is crucial.
 
-<p>
-That's about it for this week. To put in more reps with TypeScript, I plan on refactoring this
-blog with it. The code samples could also use some syntax highlighting, and I
-think 
-<Navigable 
-  content={"react-syntax-highlighter"}
-  href={"https://github.com/react-syntax-highlighter/react-syntax-highlighter"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
-would do great. Also, I've been thinking of using 
-<Navigable 
-  content={"MDX"}
-  href={"https://mdxjs.com/"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> or
-<Navigable 
-  content={"react-markdown"}
-  href={"https://github.com/remarkjs/react-markdown"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> to simplify the blog's structure.
-</p>
+That's about it for this week. To put in more reps with TypeScript, I plan on refactoring this blog with it. The code samples could also use some syntax highlighting, and I think [react-syntax-highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter) would do great. Also, I've been thinking of using [MDX](https://mdxjs.com/) or [react-markdown](https://github.com/remarkjs/react-markdown) to simplify the blog's structure.
 
 Perhaps I'll talk about either of the two next week!

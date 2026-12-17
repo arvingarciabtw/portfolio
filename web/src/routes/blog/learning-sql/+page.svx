@@ -4,74 +4,15 @@ description: "A blog article explaining the fundamentals of SQL."
 pubDate: "Oct 26 2025"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-	9: 0,
-	10: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-This week, I finished the 
-<Navigable 
-  content={"Databases course"}
-  href={"https://www.theodinproject.com/paths/full-stack-javascript/courses/databases"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> from The Odin Project! The course itself is short, but the linked interactive tutorials were quite hefty in material. So, I'll go over the concepts <em>briefly</em>, to keep this article's length manageable. I'll link the interactive tutorials at the end if you'd like to practice and explore!
-</p>
+This week, I finished the [Databases course](https://www.theodinproject.com/paths/full-stack-javascript/courses/databases) from The Odin Project! The course itself is short, but the linked interactive tutorials were quite hefty in material. So, I'll go over the concepts *briefly*, to keep this article's length manageable. I'll link the interactive tutorials at the end if you'd like to practice and explore!
 
 Before diving into what SQL is, let's go over what a database is. As the name implies, a database is essentially an organized collection of data. These data can be classified as either structured data or unstructured data.
 
-<p>
-There are many kinds of databases, which stores data differently from one another. This 
-<Navigable 
-  content={"article"}
-  href={"https://estuary.dev/blog/types-of-databases-with-examples/"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> goes over the various types of databases. But, for the purpose of learning SQL, we'll focus on relational databases and what a relational database management system (RDBMS) is.
-</p>
+There are many kinds of databases, which stores data differently from one another. This [article](https://estuary.dev/blog/types-of-databases-with-examples/) goes over the various types of databases. But, for the purpose of learning SQL, we'll focus on relational databases and what a relational database management system (RDBMS) is.
 
 You can think of a relational database as a spreadsheet. So, it simply organizes data into tables that have rows and columns. A table holds data about a specific entity (e.g. users), a row is simply one record (e.g. a _user_ in our users table), and a field would be the data for a specific attribute in a row/record (e.g. we have a name column, and this user's name is _Bob_).
 
-<p>
-As you might have noticed, I used the term field instead of column. While these terms are typically used interchangeably, they are technically different. A column is the set of data values for a specific type, while a field is the data value for a specific row (or record). This 
-<Navigable 
-  content={"article"}
-  href={"https://advancedsqlpuzzles.com/2023/06/23/attributes-fields-and-columns/"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> explains the difference of the two terms.
-</p>
+As you might have noticed, I used the term field instead of column. While these terms are typically used interchangeably, they are technically different. A column is the set of data values for a specific type, while a field is the data value for a specific row (or record). This [article](https://advancedsqlpuzzles.com/2023/06/23/attributes-fields-and-columns/) explains the difference of the two terms.
 
 On the other hand, an RDBMS is the software that manages these relational databases. Popular relational database management systems include PostgreSQL, MySQL, and SQLite. These RDBMSes have some differences, but they all use SQL.
 
@@ -177,74 +118,12 @@ Another vital concept to understand in SQL is joining tables. We can combine row
 
 There are four different types of `JOIN`s: `INNER JOIN`, `LEFT OUTER JOIN`, `RIGHT OUTER JOIN`, and `FULL OUTER JOIN`. The keywords `INNER` and `OUTER` can be omitted. `INNER JOIN` returns the records that have matching values in both tables, `LEFT JOIN` returns all of the records from the left table and the matched records from the right table. `RIGHT JOIN` is essentially the same as `LEFT JOIN` but reversed, while `FULL JOIN` combines all rows and returns the value `NULL` for unmatched rows.
 
-<p>
-TO better visualize what happens when you do these <code>JOIN</code> statements, I recommend taking a look at this 
-<Navigable 
-  content={"article"}
-  href={"https://blog.codinghorror.com/a-visual-explanation-of-sql-joins/"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> from Jeff Atwood. It's a concise, quick, visual read on SQL <code>JOIN</code>s.
-</p>
+TO better visualize what happens when you do these `JOIN` statements, I recommend taking a look at this [article](https://blog.codinghorror.com/a-visual-explanation-of-sql-joins/) from Jeff Atwood. It's a concise, quick, visual read on SQL `JOIN`s.
 
-<p>
-Apart from aggregate functions, SQL also has window functions. Now, there's quite a good amount of window functions, and this article has already been quite long so I won't go through each of them. But, if you'd like to explore further, you can read this 
-<Navigable 
-  content={"article"}
-  href={"https://www.sqltutorial.org/sql-window-functions/"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>.
-</p>
+Apart from aggregate functions, SQL also has window functions. Now, there's quite a good amount of window functions, and this article has already been quite long so I won't go through each of them. But, if you'd like to explore further, you can read this [article](https://www.sqltutorial.org/sql-window-functions/).
 
-<p>
-And I've pretty much covered most of what I've learned in the Databases course. Apart from these keywords, it's worth taking a look as well at this 
-<Navigable 
-  content={"SQL style guide"}
-  href={"https://www.sqlstyle.guide/"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> to have better formatting. It's also worth reading up on a query's 
-<Navigable 
-  content={"order of execution"}
-  href={"https://sqlbolt.com/lesson/select_queries_order_of_execution"}
-  external={true}
-  row={8}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>.
-</p>
+And I've pretty much covered most of what I've learned in the Databases course. Apart from these keywords, it's worth taking a look as well at this [SQL style guide](https://www.sqlstyle.guide/) to have better formatting. It's also worth reading up on a query's [order of execution](https://sqlbolt.com/lesson/select_queries_order_of_execution).
 
-<p>
-If you'd like to put in some practice with SQL, I recommend doing 
-<Navigable 
-  content={"SQLBolt"}
-  href={"https://sqlbolt.com/"}
-  external={true}
-  row={9}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> and 
-<Navigable 
-  content={"SQLZoo"}
-  href={"https://sqlzoo.net/wiki/SQL_Tutorial"}
-  external={true}
-  row={10}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. These were the interactive tutorials linked in The Odin Project and I can say with 100% confidence that it will get you comfortable with SQL!
-</p>
+If you'd like to put in some practice with SQL, I recommend doing [SQLBolt](https://sqlbolt.com/) and [SQLZoo](https://sqlzoo.net/wiki/SQL_Tutorial). These were the interactive tutorials linked in The Odin Project and I can say with 100% confidence that it will get you comfortable with SQL!
 
 And that's about it for this week. I'm now on the Node.js course, so expect something about Node.js for the next article!

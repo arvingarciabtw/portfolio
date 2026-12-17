@@ -4,49 +4,13 @@ description: "No more of that horrible flashing."
 pubDate: "Sep 13, 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-	6: 0,
-	7: 0,
-	8: 0,
-	9: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
 TL;DR:
 
 > To prevent unwanted flashing, do server-side theming using a cookie approach.
 
 I'll go over this using SvelteKit, but I'd imagine that the concept would be the same for other similar frameworks like Next.js.
 
-<p>
-My approach is based on this 
-<Navigable 
-  content={"article"}
-  href={"https://scriptraccoon.dev/blog/darkmode-toggle-sveltekit"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, though mine differs from how it stores the current theme and solving the unwanted flash on the <em>very first</em> page visit.
-</p>
+My approach is based on this [article](https://scriptraccoon.dev/blog/darkmode-toggle-sveltekit), though mine differs from how it stores the current theme and solving the unwanted flash on the *very first* page visit.
 
 Styles are applied based on the `html` element's `data-theme` attribute, so make sure you have:
 
@@ -99,27 +63,7 @@ The `document` only exists in the browser, so if the code is running in the brow
 
 Then, for whatever element that is toggling your theme, call `set_theme`. It simply sets a cookie that lasts for one year, and it's available to all pages through `path=/`. It also sets the data attribute to the correct theme, and updates the `currentTheme` accordingly.
 
-<p>
-We can then use a 
-<Navigable 
-  content={"handle"}
-  href={"https://svelte.dev/docs/kit/hooks#handle"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> hook to change the <code>data-theme</code> attribute <em>on the server</em>. This is so that the user won't see unwanted flashing anymore. Note that you can't use a 
-<Navigable 
-  content={"prerendered"}
-  href={"https://svelte.dev/docs/kit/page-options#prerender"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> website:
-</p>
+We can then use a [handle](https://svelte.dev/docs/kit/hooks#handle) hook to change the `data-theme` attribute *on the server*. This is so that the user won't see unwanted flashing anymore. Note that you can't use a [prerendered](https://svelte.dev/docs/kit/page-options#prerender) website:
 
 ```ts
 export const handle = async ({ event, resolve }) => {
@@ -140,18 +84,7 @@ export const handle = async ({ event, resolve }) => {
 };
 ```
 
-<p>
-If there's no <code>theme</code> cookie, return the default response. Otherwise, we replace the empty attribute with the correct value. The 
-<Navigable 
-  content={"transformPageChunk"}
-  href={"https://svelte.dev/docs/kit/@sveltejs-kit#resolveoptions"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> function can replace the HTML string for us.
-</p>
+If there's no `theme` cookie, return the default response. Otherwise, we replace the empty attribute with the correct value. The [transformPageChunk](https://svelte.dev/docs/kit/@sveltejs-kit#resolveoptions) function can replace the HTML string for us.
 
 To solve the problem where there is flashing on the *very first* page visit, we can do an inline script that immediately sets the correct value using the user's system settings: 
 
@@ -180,47 +113,15 @@ This script runs synchronously, before the rest of the page renders, which is wh
 
 <ul>
 <li>
-<Navigable 
-  content={"basis"}
-  href={"https://scriptraccoon.dev/blog/darkmode-toggle-sveltekit"}
-  external={true}
-  row={6}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://scriptraccoon.dev/blog/darkmode-toggle-sveltekit"} rel="external noopener noreferrer">basis</a>
 </li>
 <li>
-<Navigable 
-  content={"handle"}
-  href={"https://svelte.dev/docs/kit/hooks#handle"}
-  external={true}
-  row={7}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://svelte.dev/docs/kit/hooks#handle"} rel="external noopener noreferrer">handle</a>
 </li>
 <li>
-<Navigable 
-  content={"prerender"}
-  href={"https://svelte.dev/docs/kit/page-options#prerender"}
-  external={true}
-  row={8}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://svelte.dev/docs/kit/page-options#prerender"} rel="external noopener noreferrer">prerender</a>
 </li>
 <li>
-<Navigable 
-  content={"transformPageChunk"}
-  href={"https://svelte.dev/docs/kit/@sveltejs-kit#resolveoptions"}
-  external={true}
-  row={9}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>
+<a href={"https://svelte.dev/docs/kit/@sveltejs-kit#resolveoptions"} rel="external noopener noreferrer">transformPageChunk</a>
 </li>
 </ul>

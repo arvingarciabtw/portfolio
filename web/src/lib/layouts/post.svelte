@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { global as G } from "#lib/stores/global.svelte.js";
-  import { resetColumnMemory } from "#lib/helpers/navigation.js";
   import Navigable from "#lib/components/navigable.svelte";
 
   type Heading = {
@@ -38,7 +37,11 @@
   G.indexMap = {
     0: 0,
   };
-  resetColumnMemory();
+
+  $effect(() => {
+    G.maxRow = toc.length;
+    G.maxRowIndex = G.activeRow === 0 ? 3 : 0;
+  });
 </script>
 
 <svelte:head>
@@ -48,16 +51,9 @@
 <div class="post-wrapper">
   <article class="post">
     <div class="title">
-      <Navigable
-        content={title}
-        href={"#"}
-        external={false}
-        row={1}
-        idx={0}
-        underlined={false}
-        multi={false}
-        id={"title"}
-      />
+      <a href="#">
+        {title}
+      </a>
     </div>
     <time>{pubDate}</time>
     {@render children()}
@@ -73,7 +69,7 @@
               href={item.href}
               external={false}
               row={i + 1}
-              idx={1}
+              idx={0}
               underlined={false}
               multi={false}
             />

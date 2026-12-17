@@ -4,26 +4,6 @@ description: "A blog article on Arvin Garcia's thoughts and plans for the year 2
 pubDate: "Jan 11 2026"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
-
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
 I wanted to write this blog article during the week prior, but I decided to fully enjoy the holiday break. That said, a late happy new year to anyone reading this!
 
 I think it would be nice to set some goals for this year. It's okay if ever I don't meet some of them within this year, but it's nice to have something to strive for. Generally, these are my goals:
@@ -32,18 +12,7 @@ I think it would be nice to set some goals for this year. It's okay if ever I do
 2. Be self-sufficient without AI.
 3. Get a job after graduating.
 
-<p>
-I could make these goals more descriptive by using the 
-<Navigable 
-  content={"SMART framework"}
-  href={"https://www.atlassian.com/blog/productivity/how-to-write-smart-goals"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>, but I'll leave it as is for the sake of brevity.
-</p>
+I could make these goals more descriptive by using the [SMART framework](https://www.atlassian.com/blog/productivity/how-to-write-smart-goals), but I'll leave it as is for the sake of brevity.
 
 ## Building Meaningful Projects
 
@@ -53,35 +22,13 @@ Building those projects were useful since I was learning various programming con
 
 I want to build applications that I am proud to show, and I want to have solid reasons why I've built these projects. It doesn't have to be super complex or intricate, but it should at least genuinely solve a problem of mine. At the end of the day, we are problem solvers, and so I should be building apps that solve them.
 
-<p>
-For instance, near the end of last year, I discovered this concept called 
-<Navigable 
-  content={"spaced repetition"}
-  href={"https://ncase.me/remember/"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. Essentially, it's a way to retain information, by writing them down in flashcards. The frequency of when you practice with these flashcards is spaced out, depending on how often you've got them right.
-</p>
+For instance, near the end of last year, I discovered this concept called [spaced repetition](https://ncase.me/remember/). Essentially, it's a way to retain information, by writing them down in flashcards. The frequency of when you practice with these flashcards is spaced out, depending on how often you've got them right.
 
 I won't go into detail about it, but feel free to check out the absolutely dope interactive website I've linked above, which goes into detail on what spaced repetition is.
 
 I thought that this would be something I could do to retain the fundamentals. Admittedly, I do sometimes forget something that I should know deeply. Or maybe I do _kind of_ know it, but I'm not sure if I'm using the right terms to explain the said concept...
 
-<p>
-And so I've searched a lot about what app I could use to practice, and many people suggest 
-<Navigable 
-  content={"Anki"}
-  href={"https://apps.ankiweb.net/"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. I've tried it for a few weeks, and it... works just fine. Though, I have two pain points with it:
-</p>
+And so I've searched a lot about what app I could use to practice, and many people suggest [Anki](https://apps.ankiweb.net/). I've tried it for a few weeks, and it... works just fine. Though, I have two pain points with it:
 
 First, the UI is pretty bad. And second, it's not easy to write code in it. Sometimes, I want to include lines of code or code blocks in my flashcards, but the only option you can do is to use the `code` tag. And even then, there's no syntax highlighting, so it looks pretty rough...
 

@@ -4,52 +4,9 @@ description: "A blog article on explaining the fundamentals of MDX."
 pubDate: "Dec 07 2025"
 ---
 
-<script lang="ts">
-import { global as G } from "#lib/stores/global.svelte.js";
-import Navigable from "#lib/components/navigable.svelte";
+This week, I refactored my blog to use [MDX](https://mdxjs.com/)! After writing all my previous articles as React components with JSX, I wanted to explore a cleaner approach to writing content.
 
-const rowMap: Record<number, number> = {
-	0: 4,
-	1: 0,
-	2: 0,
-	3: 0,
-	4: 0,
-	5: 0,
-};
-
-G.activeRow = 1;
-G.maxRow = Object.keys(rowMap).length - 1;
-
-$effect(() => {
-	G.maxRowIndex = rowMap[G.activeRow] ?? 0;
-});
-</script>
-
-<p>
-This week, I refactored my blog to use 
-<Navigable 
-  content={"MDX"}
-  href={"https://mdxjs.com/"}
-  external={true}
-  row={2}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>! After writing all my previous articles as React components with JSX, I wanted to explore a cleaner approach to writing content.
-</p>
-
-<p>
-From the 
-<Navigable 
-  content={"MDX documentation"}
-  href={"https://mdxjs.com/"}
-  external={true}
-  row={3}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>:
-</p>
+From the [MDX documentation](https://mdxjs.com/):
 
 > "MDX lets you use JSX in your markdown content. You can import components, such as interactive charts or alerts, and embed them within your content. This makes writing long-form content with components a blast."
 
@@ -134,18 +91,7 @@ To be honest though, I haven't utilized this feature yet in my blog refactor. Ri
 - `<Chart />` for data visualizations
 - `<Callout />` for highlighted notes or warnings
 
-<p>
-Take a look at some of the blog articles from 
-<Navigable 
-  content={"Josh Comeau’s website"}
-  href={"https://www.joshwcomeau.com/"}
-  external={true}
-  row={4}
-  idx={0}
-  underlined={true}
-  multi={false}
-/>. His articles have a ton of interactive stuff that you can play around with. I hope to add similar stuff to this blog in the future!
-</p>
+Take a look at some of the blog articles from [Josh Comeau’s website](https://www.joshwcomeau.com/). His articles have a ton of interactive stuff that you can play around with. I hope to add similar stuff to this blog in the future!
 
 The possibilities are pretty exciting! For now though, the main benefit I'm getting is just how much easier it is to write blog posts. No more wrestling with JSX syntax for simple paragraphs and links.
 
@@ -166,17 +112,6 @@ Also, if you want to use HTML tags in your MDX, they need to be valid JSX. So `<
 
 I will say though, setting up MDX took a bit of configuration. You need to set up the MDX loader/plugin for your build tool, configure any rehype or remark plugins you want to use (for things like syntax highlighting or auto-linking headings), and wire up the components. But once it's set up, writing content becomes _so_ much smoother.
 
-<p>
-The 
-<Navigable 
-  content={"MDX documentation"}
-  href={"https://mdxjs.com/docs/"}
-  external={true}
-  row={5}
-  idx={0}
-  underlined={true}
-  multi={false}
-/> is excellent if you want to learn more. It covers everything from basic syntax to advanced use cases.
-</p>
+The [MDX documentation](https://mdxjs.com/docs/) is excellent if you want to learn more. It covers everything from basic syntax to advanced use cases.
 
 Overall, I'm really happy with the switch to MDX. Articles are a lot simpler to write, and I have a clear path forward for adding interactive components when I'm ready. If you're building a content-heavy site with React, I'd definitely recommend giving MDX a try!
