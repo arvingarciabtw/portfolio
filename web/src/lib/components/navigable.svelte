@@ -83,9 +83,24 @@
 
   let el: any;
   $effect(() => {
-    if (isActive) {
-      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (!isActive) return;
+
+    if (isBlog) {
+      const toc = el.closest("[data-toc]") as HTMLElement | null;
+      if (!toc) return;
+
+      const itemRect = el.getBoundingClientRect();
+      const tocRect = toc.getBoundingClientRect();
+
+      if (itemRect.top < tocRect.top) {
+        toc.scrollTop -= tocRect.top - itemRect.top;
+      } else if (itemRect.bottom > tocRect.bottom) {
+        toc.scrollTop += itemRect.bottom - tocRect.bottom;
+      }
+      return;
     }
+
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 </script>
 

@@ -61,7 +61,7 @@
   <aside>
     <div class="wrapper">
       <h1>table of contents</h1>
-      <ul>
+      <ul data-toc>
         {#each toc as item, i (item.href)}
           <li>
             <Navigable
@@ -205,6 +205,9 @@
     position: sticky;
     top: 6rem;
     left: 0;
+    max-height: calc(100dvh - 7rem);
+    display: flex;
+    flex-direction: column;
   }
   aside ul {
     margin-top: 2rem;
@@ -212,6 +215,14 @@
     flex-direction: column;
     gap: 0.375rem;
     text-transform: lowercase;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
   aside h1 {
     padding: 0 0.25rem;
