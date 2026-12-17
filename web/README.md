@@ -1,8 +1,7 @@
 # web 
 
 the ui/ux is heavily inspired from
-[commit mono](https://commitmono.com), so credit to the creator. i also use
-their font!
+[commit mono](https://commitmono.com), so credit to the creator!
 
 (っᵔ◡ᵔ)っ
 
