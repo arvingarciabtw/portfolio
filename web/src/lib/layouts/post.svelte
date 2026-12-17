@@ -42,6 +42,13 @@
     G.maxRow = toc.length;
     G.maxRowIndex = G.activeRow === 0 ? 3 : 0;
   });
+
+  function handleTocClick(e: MouseEvent, index: number) {
+    if (index !== 0) return;
+
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 </script>
 
 <svelte:head>
@@ -50,7 +57,7 @@
 
 <div class="post-wrapper">
   <article class="post">
-    <div class="title">
+    <div class="title" id="title">
       <a href="#">
         {title}
       </a>
@@ -72,6 +79,7 @@
               idx={0}
               underlined={false}
               multi={false}
+              onclick={(e: MouseEvent) => handleTocClick(e, i)}
             />
           </li>
         {/each}
@@ -96,8 +104,9 @@
     text-transform: lowercase;
 
     .title {
-      margin-left: -0.25rem;
+      scroll-margin-top: 6rem;
     }
+
     time {
       display: block;
       margin: 0.75rem 0 3rem;
