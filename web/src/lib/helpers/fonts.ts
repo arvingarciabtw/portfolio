@@ -2,7 +2,7 @@ import type { FontState } from "./helpers.d.ts";
 
 export const font = {
 	size: {
-		MIN: 10,
+		MIN: 12,
 		MAX: 24,
 		increase(state: FontState) {
 			if (state.size < this.MAX) state.size++;

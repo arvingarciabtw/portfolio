@@ -36,7 +36,7 @@
   <section class="author">
     <h1>arvin garcia</h1>
     <p class="description">
-      swe based in the philippines, currently @ cortico.
+      dev based in the philippines, currently @ cortico.
     </p>
     <p class="description">enjoyer of terminals, tuis, and design.</p>
     <p class="description ssh">ssh tui.arvingarcia.com</p>

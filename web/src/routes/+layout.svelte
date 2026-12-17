@@ -26,7 +26,7 @@
         : "",
   });
   let fontState = $state({
-    size: 14,
+    size: 15,
     weight: 400,
   });
 
