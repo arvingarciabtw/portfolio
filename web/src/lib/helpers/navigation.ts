@@ -87,7 +87,6 @@ export const move = {
     if (G.activeRow === 0) {
       if (G.activeIndex > 0) {
         G.activeIndex--;
-        render(e);
       }
       return;
     }
@@ -124,7 +123,6 @@ export const move = {
     if (G.activeRow === 0) {
       if (G.activeIndex < G.maxRowIndex) {
         G.activeIndex++;
-        render(e);
       }
       return;
     }
