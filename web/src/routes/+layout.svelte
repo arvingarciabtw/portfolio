@@ -105,6 +105,9 @@
       case "Enter":
         execute(e);
         break;
+      case "b":
+        history.back();
+        break;
     }
   }
 
