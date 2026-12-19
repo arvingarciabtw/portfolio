@@ -292,6 +292,12 @@ html {
 	background: var(--bright-white);
 	color: var(--black);
 }
+code,
+kbd,
+samp,
+pre {
+  font-family: inherit;
+}
 html {
 	display: grid;
 	place-items: center;
