@@ -96,7 +96,7 @@
   .key-list {
     padding: 0 1.25rem;
     width: 100%;
-    max-width: 78rem;
+    max-width: var(--content-width);
     gap: 1rem 2rem;
     display: flex;
     overflow-x: scroll;

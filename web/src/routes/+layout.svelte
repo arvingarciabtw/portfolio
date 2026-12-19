@@ -11,6 +11,7 @@
   import { global as G } from "#lib/stores/global.svelte.js";
   import Header from "#lib/components/header.svelte";
   import Footer from "#lib/components/footer.svelte";
+  import Earth from "#lib/components/earth.svelte";
 
   let { children } = $props();
 
@@ -142,20 +143,91 @@
 
 <Header font={{ size: fontState.size, weight: fontState.weight }} />
 <main>
-  {@render children()}
+  <div class="page-shell">
+    <div class="page-content">
+      {@render children()}
+    </div>
+    <aside class="art" aria-hidden="true">
+      <div class="art-inner">
+        <Earth />
+      </div>
+    </aside>
+  </div>
 </main>
 <Footer />
 
 <style>
   main {
+    --page-padding: 1.25rem;
+    --page-gap: 3rem;
     padding: 6rem 1rem 7rem;
     display: grid;
     justify-items: center;
     gap: 4rem;
   }
+  .page-shell {
+    padding: 0 var(--page-padding);
+    width: 100%;
+    max-width: var(--content-width);
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: var(--page-gap);
+  }
+  .page-content {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .art {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: 1fr;
+    column-gap: var(--page-gap);
+    align-items: center;
+    padding-left: max(
+      var(--page-padding),
+      calc((100vw - var(--content-width)) / 2 + var(--page-padding))
+    );
+    padding-right: max(
+      var(--page-padding),
+      calc((100vw - var(--content-width)) / 2 + var(--page-padding))
+    );
+    pointer-events: none;
+  }
+  .art-inner {
+    grid-column: 2;
+    justify-self: start;
+    display: flex;
+    justify-content: center;
+    container-type: inline-size;
+    /* let the art use the page's outer margin on wide screens, up to a cap */
+    width: min(
+      calc(100% + max(0px, (100vw - var(--content-width)) / 2)),
+      48rem
+    );
+  }
+
+  @media (max-width: 1500px) {
+    .page-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .art {
+      display: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    main {
+      --page-gap: 1.5rem;
+    }
+  }
 
   @media (max-width: 500px) {
     main {
+      --page-padding: 0.25rem;
       padding: 5rem 1rem 2rem;
     }
   }

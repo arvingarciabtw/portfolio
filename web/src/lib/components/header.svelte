@@ -55,7 +55,7 @@
   .wrapper {
     padding: 0 1.25rem 0 1rem;
     width: 100%;
-    max-width: 78rem;
+    max-width: var(--content-width);
     display: grid;
     grid-template-columns: 1fr max-content;
     place-items: center;

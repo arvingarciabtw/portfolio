@@ -34,78 +34,77 @@
 
 <div class="home-wrapper">
   <section class="author">
-    <h1>arvin garcia</h1>
-    <p class="description">
-      dev based in the philippines, currently @ cortico.
-    </p>
-    <p class="description">enjoyer of terminals, tuis, and design.</p>
-    <p class="description ssh">ssh tui.arvingarcia.com</p>
-    <ul class="social-list">
-      {#each socials as social, i (social)}
+      <h1>arvin garcia</h1>
+      <p class="description">
+        dev based in the philippines, currently @ cortico.
+      </p>
+      <p class="description">enjoyer of terminals, tuis, and design.</p>
+      <ul class="social-list">
+        {#each socials as social, i (social)}
+          <li class="social">
+            <Navigable
+              content={social.content}
+              href={social.href}
+              external={true}
+              row={1}
+              idx={i}
+              underlined={true}
+              multi={true}
+            />
+          </li>
+          {#if i != socials.length - 1}
+            <li class="separator">·</li>
+          {/if}
+        {/each}
+        <li class="separator">·</li>
         <li class="social">
           <Navigable
-            content={social.content}
-            href={social.href}
+            content={"rss"}
+            href={"https://arvingarcia.com/rss.xml"}
             external={true}
             row={1}
-            idx={i}
+            idx={2}
             underlined={true}
             multi={true}
           />
         </li>
-        {#if i != socials.length - 1}
-          <li class="separator">·</li>
-        {/if}
-      {/each}
-      <li class="separator">·</li>
-      <li class="social">
-        <Navigable
-          content={"rss"}
-          href={"https://arvingarcia.com/rss.xml"}
-          external={true}
-          row={1}
-          idx={2}
-          underlined={true}
-          multi={true}
-        />
-      </li>
-    </ul>
-  </section>
+      </ul>
+      <p class="description ssh">ssh tui.arvingarcia.com</p>
+    </section>
 
-  <section class="blog">
-    {#each groups as group, gIdx (group)}
-      <div class="year">
-        <h2>{group.year}</h2>
-        <ul class="article-list">
-          {#each group.posts as post, pIdx (post)}
-            <li class="article">
-              <span class="pointer">*</span>
-              <span class="content">
-                <Navigable
-                  content={post.title}
-                  href={`/blog/${post.slug}`}
-                  external={false}
-                  row={postRow(gIdx, pIdx)}
-                  idx={0}
-                  underlined={false}
-                  multi={false}
-                />
-                <span class="line"></span>
-                <span class="date">{post.pubDate.slice(0, 6)}</span>
-              </span>
-            </li>
-          {/each}
-        </ul>
-      </div>
-    {/each}
-  </section>
+    <section class="blog">
+      {#each groups as group, gIdx (group)}
+        <div class="year">
+          <h2>{group.year}</h2>
+          <ul class="article-list">
+            {#each group.posts as post, pIdx (post)}
+              <li class="article">
+                <span class="pointer">*</span>
+                <span class="content">
+                  <Navigable
+                    content={post.title}
+                    href={`/blog/${post.slug}`}
+                    external={false}
+                    row={postRow(gIdx, pIdx)}
+                    idx={0}
+                    underlined={false}
+                    multi={false}
+                  />
+                  <span class="line"></span>
+                  <span class="date">{post.pubDate.slice(0, 6)}</span>
+                </span>
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/each}
+    </section>
 </div>
 
 <style>
   .home-wrapper {
-    padding: 0 1.25rem;
     width: 100%;
-    max-width: 78rem;
+    max-width: var(--content-width);
     display: flex;
     flex-direction: column;
     gap: 3rem;
@@ -202,9 +201,6 @@
   @media (max-width: 500px) {
     .pointer {
       padding-top: 0.25rem;
-    }
-    .home-wrapper {
-      padding: 0 0.25rem;
     }
     .social-list {
       margin-top: 1rem;

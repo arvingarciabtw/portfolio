@@ -160,9 +160,8 @@
 
 <style>
   .about-wrapper {
-    padding: 0 1.25rem;
     width: 100%;
-    max-width: 78rem;
+    max-width: var(--content-width);
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -194,14 +193,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.375rem 0.5rem;
-    }
-  }
-
-  @media (max-width: 500px) {
-    .about-wrapper {
-      padding: 0;
-      padding-left: 0.25rem;
-      margin-left: 0;
     }
   }
 </style>

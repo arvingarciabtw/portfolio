@@ -56,15 +56,6 @@
 </svelte:head>
 
 <div class="post-wrapper">
-  <article class="post">
-    <div class="title" id="title">
-      <a href="#title">
-        {title}
-      </a>
-    </div>
-    <time>{pubDate}</time>
-    {@render children()}
-  </article>
   <aside>
     <div class="wrapper">
       <h1>table of contents</h1>
@@ -86,16 +77,24 @@
       </ul>
     </div>
   </aside>
+  <article class="post">
+    <div class="title" id="title">
+      <a href="#title">
+        {title}
+      </a>
+    </div>
+    <time>{pubDate}</time>
+    {@render children()}
+  </article>
 </div>
 
 <style>
   .post-wrapper {
-    padding: 0 1.25rem;
     width: 100%;
-    max-width: 78rem;
+    max-width: var(--content-width);
     display: grid;
-    grid-template-columns: 1fr 250px;
-    gap: 8rem;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 3rem;
     --flicker-color: var(--blog);
     --active-color: var(--flicker-color);
   }
@@ -242,15 +241,9 @@
     color: var(--bright-white);
   }
 
-  @media (max-width: 1000px) {
-    .post-wrapper {
-      grid-template-columns: 1fr 200px;
-    }
-  }
-
   @media (max-width: 750px) {
     .post-wrapper {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     aside {
       display: none;
@@ -258,9 +251,6 @@
   }
 
   @media (max-width: 500px) {
-    .post-wrapper {
-      padding: 0 0.25rem;
-    }
     .post {
       :global(ul) {
         gap: 0rem;

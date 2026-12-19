@@ -49,10 +49,9 @@ $effect(() => {
 
 <style>
 .error-wrapper {
-	padding: 0 1.25rem;
 	min-height: 100%;
 	width: 100%;
-	max-width: 78rem;
+	max-width: var(--content-width);
 	display: grid;
 	place-items: start;
 	gap: 1rem;

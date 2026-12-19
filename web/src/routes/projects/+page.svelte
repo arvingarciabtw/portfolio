@@ -89,9 +89,8 @@
 
 <style>
   .projects-wrapper {
-    padding: 0 1.25rem;
     width: 100%;
-    max-width: 78rem;
+    max-width: var(--content-width);
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -160,7 +159,6 @@
   @media (max-width: 500px) {
     .projects-wrapper {
       margin-top: -0.25rem;
-      padding: 0;
     }
     .description {
       margin-left: 0.25rem;

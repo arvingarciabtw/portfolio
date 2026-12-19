@@ -179,6 +179,7 @@ html[data-theme='dark-hard'] .shiki span {
 }
 
 html {
+	--content-width: 110rem;
 	--home: var(--bright-blue);
 	--project: var(--bright-magenta);
 	--oss: var(--bright-ocean);
@@ -200,6 +201,12 @@ html {
 	--fork: var(--bright-green);
 	--error: var(--bright-red);
 	--blog: var(--bright-green);
+}
+
+@media (max-width: 1500px) {
+	html {
+		--content-width: 78rem;
+	}
 }
 
 /* fonts */
