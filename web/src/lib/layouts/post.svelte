@@ -58,7 +58,7 @@
 <div class="post-wrapper">
   <article class="post">
     <div class="title" id="title">
-      <a href="#">
+      <a href="#title">
         {title}
       </a>
     </div>
@@ -259,7 +259,7 @@
 
   @media (max-width: 500px) {
     .post-wrapper {
-      padding: 0;
+      padding: 0 0.25rem;
     }
     .post {
       :global(ul) {

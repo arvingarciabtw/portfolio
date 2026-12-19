@@ -128,7 +128,7 @@
     }
   }
   .social-list {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     margin-left: -0.25rem;
     display: flex;
     align-items: center;
@@ -205,6 +205,9 @@
     }
     .home-wrapper {
       padding: 0 0.25rem;
+    }
+    .social-list {
+      margin-top: 1rem;
     }
     .article-list {
       margin-top: 1rem;

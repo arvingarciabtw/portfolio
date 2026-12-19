@@ -161,6 +161,7 @@
 
   @media (max-width: 500px) {
     .oss-wrapper {
+      margin-top: -0.25rem;
       padding: 0;
     }
     .description {
