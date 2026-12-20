@@ -158,6 +158,7 @@
 
   @media (max-width: 500px) {
     .projects-wrapper {
+      margin-left: -0.25rem;
       margin-top: -0.25rem;
     }
     .description {

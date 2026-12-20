@@ -50,7 +50,7 @@ export const projects: Project[] = [
     description:
       "a system-wide and cross-platform ascii keyboard visualizer and keycaster.",
     metrics: {
-      downloads: 170,
+      downloads: 180,
       stars: 130,
       forks: 2,
     },

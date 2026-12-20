@@ -34,11 +34,15 @@
 
 <div class="home-wrapper">
   <section class="author">
-      <h1>arvin garcia</h1>
-      <p class="description">
-        dev based in the philippines, currently @ cortico.
-      </p>
-      <p class="description">enjoyer of terminals, tuis, and design.</p>
+      <h1>
+        <span class="visually-hidden">arvin garcia</span>
+        <span class="ascii" aria-hidden="true">&nbsp;█████╗ ██████╗ ██╗   ██╗██╗███╗   ██╗     ██████╗  █████╗ ██████╗  ██████╗██╗ █████╗ 
+██╔══██╗██╔══██╗██║   ██║██║████╗  ██║    ██╔════╝ ██╔══██╗██╔══██╗██╔════╝██║██╔══██╗
+███████║██████╔╝██║   ██║██║██╔██╗ ██║    ██║  ███╗███████║██████╔╝██║     ██║███████║
+██╔══██║██╔══██╗╚██╗ ██╔╝██║██║╚██╗██║    ██║   ██║██╔══██║██╔══██╗██║     ██║██╔══██║
+██║  ██║██║  ██║ ╚████╔╝ ██║██║ ╚████║    ╚██████╔╝██║  ██║██║  ██║╚██████╗██║██║  ██║
+╚═╝  ╚═╝╚═╝  ╚═╝  ╚═══╝  ╚═╝╚═╝  ╚═══╝     ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝╚═╝  ╚═╝</span>
+      </h1>
       <ul class="social-list">
         {#each socials as social, i (social)}
           <li class="social">
@@ -69,6 +73,10 @@
           />
         </li>
       </ul>
+      <p class="description">
+        dev based in the philippines, currently @ cortico.
+      </p>
+      <p class="description">enjoyer of terminals, tuis, and design.</p>
       <p class="description ssh">ssh tui.arvingarcia.com</p>
     </section>
 
@@ -110,8 +118,32 @@
     gap: 3rem;
     --flicker-color: var(--home);
   }
+  .author {
+    container-type: inline-size;
+  }
   .author h1 {
     margin-bottom: 0.25rem;
+  }
+  .ascii {
+    margin-bottom: 1.5rem;
+    display: block;
+    font-size: min(1rem, 1.25cqi);
+    line-height: 1;
+    white-space: pre;
+    text-wrap: nowrap;
+    overflow-wrap: normal;
+    letter-spacing: -0.04em;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
   section {
     display: flex;
@@ -127,7 +159,8 @@
     }
   }
   .social-list {
-    margin-top: 1.5rem;
+    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
     margin-left: -0.25rem;
     display: flex;
     align-items: center;
@@ -173,6 +206,9 @@
   }
 
   @media (max-width: 600px) {
+    .ascii {
+      font-size: 0.625rem;
+    }
     .article {
       margin-bottom: 0.5rem;
       align-items: start;
@@ -199,14 +235,33 @@
   }
 
   @media (max-width: 500px) {
+    .ascii {
+      margin-bottom: 0;
+    }
     .pointer {
       padding-top: 0.25rem;
     }
     .social-list {
       margin-top: 1rem;
+      margin-bottom: 0.75rem;
     }
     .article-list {
       margin-top: 1rem;
+    }
+    p.description.ssh {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .ascii {
+      font-size: 0.5rem;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .ascii {
+      font-size: 0.375rem;
     }
   }
 </style>
