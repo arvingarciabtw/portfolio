@@ -4,7 +4,7 @@ description: "A blog article explaining the fundamentals of SQL."
 pubDate: "Oct 26 2025"
 ---
 
-This week, I finished the [Databases course](https://www.theodinproject.com/paths/full-stack-javascript/courses/databases) from The Odin Project! The course itself is short, but the linked interactive tutorials were quite hefty in material. So, I'll go over the concepts *briefly*, to keep this article's length manageable. I'll link the interactive tutorials at the end if you'd like to practice and explore!
+This week, I finished the [Databases course](https://www.theodinproject.com/paths/full-stack-javascript/courses/databases) from The Odin Project! The course itself is short, but the linked interactive tutorials were quite hefty in material. So, I'll go over the concepts _briefly_, to keep this article's length manageable. I'll link the interactive tutorials at the end if you'd like to practice and explore!
 
 Before diving into what SQL is, let's go over what a database is. As the name implies, a database is essentially an organized collection of data. These data can be classified as either structured data or unstructured data.
 

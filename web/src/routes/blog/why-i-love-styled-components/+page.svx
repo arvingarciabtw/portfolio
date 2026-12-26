@@ -4,7 +4,7 @@ description: "A blog article on explaining why styled-components are great, desp
 pubDate: "Mar 01, 2026"
 ---
 
-> CSS for the &lt;Component> Age. Styling your way with speed, strong typing, and flexibility.
+> CSS for the \<Component> Age. Styling your way with speed, strong typing, and flexibility.
 
 For the past couple months, I've learned a few ways of styling my apps. Namely: Good ol' plain CSS, CSS Modules, and Tailwind. Recently though, I've picked up [styled-components](https://styled-components.com/). And out of the four that I know so far, styled-components is my go-to. I've been loving it so much, I even migrated an entire project from Tailwind to styled-components!
 

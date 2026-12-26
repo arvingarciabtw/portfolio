@@ -10,7 +10,7 @@ Continuing on from where I left off last week, I moved on forward with the [Java
 
 A simple way to organize code is by using objects to group things. Typically, the best way to define objects is using the object literal syntax, which looks like this: `const anObject = { key: value };`. Then, when we want an object that will be duplicated, we can use an object constructor which is essentially just a function that has the first letter uppercased by convention. This concept was put into practice in my [library](https://github.com/arvingarciabtw/the-odin-project/tree/main/full-stack-javascript/fsj-02-javascript/08-library) project.
 
-Moving forward, factory functions and the module pattern was explored. Previously, with an object constructor, you'd need to use the `new` keyword to create an object. But, with factory functions, you set up and *return the new object* when you invoke the function. My [tic-tac-toe](https://github.com/arvingarciabtw/the-odin-project/tree/main/full-stack-javascript/fsj-02-javascript/09-tic-tac-toe) project uses this concept. An example of a factory function:
+Moving forward, factory functions and the module pattern was explored. Previously, with an object constructor, you'd need to use the `new` keyword to create an object. But, with factory functions, you set up and _return the new object_ when you invoke the function. My [tic-tac-toe](https://github.com/arvingarciabtw/the-odin-project/tree/main/full-stack-javascript/fsj-02-javascript/09-tic-tac-toe) project uses this concept. An example of a factory function:
 
 ```javascript
 function createPerson(name) {
@@ -19,7 +19,7 @@ function createPerson(name) {
 }
 ```
 
-Typically, a factory function is used to make multiple objects. But, there are cases where you would want only *one instance* of it, and that is where an [Immediately Invoked Function Expression (IIFE)](https://developer.mozilla.org/en-US/docs/Glossary/IIFE) comes into play. This is also called the module pattern. A sample code snippet is provided below, taken from a [lesson](https://www.theodinproject.com/lessons/node-path-javascript-factory-functions-and-the-module-pattern) in The Odin Project.
+Typically, a factory function is used to make multiple objects. But, there are cases where you would want only _one instance_ of it, and that is where an [Immediately Invoked Function Expression (IIFE)](https://developer.mozilla.org/en-US/docs/Glossary/IIFE) comes into play. This is also called the module pattern. A sample code snippet is provided below, taken from a [lesson](https://www.theodinproject.com/lessons/node-path-javascript-factory-functions-and-the-module-pattern) in The Odin Project.
 
 ```javascript
 const calculator = (function () {

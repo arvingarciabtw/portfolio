@@ -37,9 +37,9 @@ The article also mentions two simple rules in TDD that imply three simple steps,
 
 The three steps:
 
-1. **Red**—write a little test that doesn't work, perhaps doesn't even compile at first
-2. **Green**—make the test work quickly, committing whatever sins necessary in the process
-3. **Refactor**—eliminate all the duplication created in just getting the test to work
+1. *Red*—write a little test that doesn't work, perhaps doesn't even compile at first
+2. *Green*—make the test work quickly, committing whatever sins necessary in the process
+3. *Refactor*—eliminate all the duplication created in just getting the test to work
 
 Doing TDD while doing my [battleship](https://github.com/arvingarciabtw/the-odin-project/tree/main/full-stack-javascript/fsj-02-javascript/19-battleship) project was very useful. Following this kind of principle really reinforces you to start small, and it eventually helps you out in the long run. I'm excited to practice TDD more in future projects!
 

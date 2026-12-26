@@ -19,7 +19,7 @@ To be fair though, as a new dev, it's so difficult to find a balance between AI 
 
 On a personal note, I try to catch myself if I feel like I'm falling under this illusion of competence. I've recently been trying to figure out my own workflow for how I can _minimally_ integrate AI into how I develop. I think it harms my chances as a dev if I _completely_ reject AI, given the state of the industry. So, it's important to come to terms with it, and find the middle ground that works for me.
 
-A rule I set for myself is to _**never**_ let AI generate code in any way, be it through autocomplete or having an agent write the file themselves. And it should also _**never**_ plan out the architecture for me. It should come from my own research and my own instinct. Doesn't matter if it's wrong, at least I can provide my own reasoning for it.
+A rule I set for myself is to _*never*_ let AI generate code in any way, be it through autocomplete or having an agent write the file themselves. And it should also _*never*_ plan out the architecture for me. It should come from my own research and my own instinct. Doesn't matter if it's wrong, at least I can provide my own reasoning for it.
 
 I'm trying out having an agent that explicitly only points me towards relevant documentation for my problem, so I can go figure it out myself. I'm also messing around with a rubber duck-like agent, that questions my understanding via the Socratic method. I'll credit this approach to [boot.dev](https://www.boot.dev/), this is how their AI assistant works. Although, I have it much stricter with questions only and no direct answers.
 

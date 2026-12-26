@@ -16,7 +16,7 @@ From the [wayland.go](https://github.com/robotn/gohook/blob/master/wayland.go) f
 
 > IMPORTANT —
 > Wayland deliberately has NO global keylogging/mouse-hooking primitive.
-> A wl_seat only delivers wl_keyboard / wl_pointer events to a surface
+> A wl\_seat only delivers wl\_keyboard / wl\_pointer events to a surface
 > while THAT surface holds input focus. There is no XRecord equivalent.
 
 So if you were using a Wayland compositor like Hyprland, it wouldn't work for you (and it just so happens that I'm a Hyprland user). This was a no-go for me, since this project is intended to primarily be used by people into [ricing](https://www.reddit.com/r/unixporn/comments/3iy3wd/stupid_question_what_is_ricing/), and so I needed to support Wayland compositors since they are widely used in the community.

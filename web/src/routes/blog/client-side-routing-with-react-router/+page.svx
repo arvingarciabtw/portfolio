@@ -45,7 +45,7 @@ The `createBrowserRouter` and `RouterProvider` are the important stuff to take n
 
 Each route has a `path` and `element` property. In the `path` property, the value should be its path (what a surprise!) in the URL. Then, in the `element` property, its value should be the component you want to render when the user navigates to the path you specified prior.
 
-However, to make sure the browser does _not_ reload the page whenever we navigate through our application, we _**must**_ use `Link`, a custom element from React Router, instead of a regular `a` tag. It would look something like this:
+However, to make sure the browser does _not_ reload the page whenever we navigate through our application, we _*must*_ use `Link`, a custom element from React Router, instead of a regular `a` tag. It would look something like this:
 
 ```jsx
 import { Link } from "react-router";

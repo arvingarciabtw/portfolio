@@ -33,7 +33,7 @@ So, I recently re-read the [HTML elements reference](https://developer.mozilla.o
 
 I feel like most people know about `section`, and use it as a more semantic replacement for `div`, but here's the official description from the docs:
 
-> Represents a generic standalone section of a document, which doesn't have a more specific semantic element to represent it. ***Sections should always have a heading***, with very few exceptions.
+> Represents a generic standalone section of a document, which doesn't have a more specific semantic element to represent it. _*Sections should always have a heading*_, with very few exceptions.
 
 It should always have a heading! Websites I've built in the past definitely have had `section`s without a heading...
 
@@ -59,7 +59,7 @@ This is a weirdly named one. `address` is used for contact information, not loca
 
 ## menu
 
-This to me doesn't really have much value. `menu` is basically just `ul`, but named differently. Perhaps this is useful for a nav menu, since `ul` doesn't read too well for a nav *menu*.
+This to me doesn't really have much value. `menu` is basically just `ul`, but named differently. Perhaps this is useful for a nav menu, since `ul` doesn't read too well for a nav _menu_.
 
 ## kbd
 
