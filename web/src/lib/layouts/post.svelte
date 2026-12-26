@@ -12,7 +12,11 @@
     title: string;
     description: string;
     pubDate: string;
-    headings?: Heading[];
+    plugin_data?: {
+      toc?: {
+        headings?: Heading[];
+      };
+    };
     children: Snippet;
   };
 
@@ -20,13 +24,13 @@
     title,
     description,
     pubDate,
-    headings = [],
+    plugin_data,
     children,
   }: Props = $props();
 
   const toc = $derived([
     { text: title, href: "#title" },
-    ...headings.map((heading) => ({
+    ...(plugin_data?.toc?.headings ?? []).map((heading) => ({
       text: heading.text,
       href: `#${heading.id}`,
     })),
