@@ -207,7 +207,9 @@
     }
   }
   aside {
+    margin-left: -0.25rem;
     position: relative;
+    border-right: 1px dotted var(--bright-black);
   }
   aside .wrapper {
     position: sticky;
